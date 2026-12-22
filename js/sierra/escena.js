@@ -142,35 +142,62 @@ export async function crearEscena({ lienzo, rotulosEl, meta, base, version, movi
   });
 
   /* ---------- el camino a Alcaraz: una cinta sobre el terreno que se dibuja hasta uAvance (metros) ---------- */
-  const R = meta.camino.xz, n = R.length / 2, ANCHO = chico ? 14 : 10;
-  const pos = new Float32Array(n * 2 * 3), largo = new Float32Array(n * 2), idx = [];
+  // Como una ruta de mapa: núcleo turquesa claro con borde oscuro (se lee sobre el monte, el cultivo y la noche),
+  // flechas blancas en el sentido de la marcha en lo ya recorrido, y lo que queda por delante, tenue, para ver
+  // adónde va. A lo lejos se ensancha (en el vértice, según la distancia a la cámara) para no quedarse en un hilo.
+  const R = meta.camino.xz, n = R.length / 2, ANCHO = chico ? 18 : 14;
+  const pos = new Float32Array(n * 2 * 3), largo = new Float32Array(n * 2), lado = new Float32Array(n * 2), lat = new Float32Array(n * 2 * 2), idx = [];
   for (let k = 0; k < n; k++) {
     const a = Math.max(0, k - 1), b = Math.min(n - 1, k + 1);
     let tx = R[b * 2] - R[a * 2], tz = R[b * 2 + 1] - R[a * 2 + 1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
     const x = R[k * 2], z = R[k * 2 + 1];
     for (let s = 0; s < 2; s++) {
-      const sg = s ? 1 : -1, px = x - tz * sg * ANCHO / 2, pz = z + tx * sg * ANCHO / 2;
-      pos.set([px, alturaEn(px, pz) + 2.5, pz], (k * 2 + s) * 3);
-      largo[k * 2 + s] = k * meta.camino.paso;
+      const sg = s ? 1 : -1, px = x - tz * sg * ANCHO / 2, pz = z + tx * sg * ANCHO / 2, v = k * 2 + s;
+      pos.set([px, alturaEn(px, pz) + 2.5, pz], v * 3);
+      largo[v] = k * meta.camino.paso; lado[v] = sg; lat.set([-tz * sg, tx * sg], v * 2);
     }
     if (k < n - 1) { const o = k * 2; idx.push(o, o + 2, o + 1, o + 1, o + 2, o + 3); }
   }
   const cGeo = new THREE.BufferGeometry();
   cGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   cGeo.setAttribute('aLargo', new THREE.BufferAttribute(largo, 1));
+  cGeo.setAttribute('aLado', new THREE.BufferAttribute(lado, 1));
+  cGeo.setAttribute('aLat', new THREE.BufferAttribute(lat, 2));
   cGeo.setIndex(idx);
-  const uCinta = { uAvance: { value: cam.L + 20 } };
-  const cMat = new THREE.MeshBasicMaterial({ color: '#7FD3D0', transparent: true, depthWrite: false, fog: false, toneMapped: false,
+  const uCinta = {
+    uAvance: { value: cam.L + 20 },
+    uNucleo: { value: new THREE.Color('#5FE0D6') },   // turquesa claro (familia de --teal-claro, más vivo)
+    uBorde: { value: new THREE.Color('#073B3D') },    // borde oscuro
+  };
+  const cMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false, fog: false, toneMapped: false,
     polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
   cMat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, uCinta);
-    sh.vertexShader = 'attribute float aLargo;\nvarying float vLargo;\nvarying float vDistC;\n' + sh.vertexShader
-      .replace('#include <project_vertex>', '#include <project_vertex>\n  vDistC = -mvPosition.z; vLargo = aLargo;');
-    sh.fragmentShader = 'uniform float uAvance;\nvarying float vLargo;\nvarying float vDistC;\n' + sh.fragmentShader
+    sh.vertexShader = 'attribute float aLargo;\nattribute float aLado;\nattribute vec2 aLat;\nvarying float vLargo;\nvarying float vDistC;\nvarying float vLado;\n' + sh.vertexShader
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+  {
+    // a lo lejos, más ancha (unos píxeles siempre) y un poco más alta (que el relieve no se la coma)
+    float d = distance((modelMatrix * vec4(position, 1.0)).xyz, cameraPosition);
+    float extra = max(0.0, d * ${chico ? '0.0036' : '0.0028'} - ${(ANCHO / 2).toFixed(1)});
+    transformed.xz += aLat * extra;
+    transformed.y += extra * 0.4 + d * 0.001;
+  }`)
+      .replace('#include <project_vertex>', '#include <project_vertex>\n  vDistC = -mvPosition.z; vLargo = aLargo; vLado = aLado;');
+    sh.fragmentShader = 'uniform float uAvance;\nuniform vec3 uNucleo;\nuniform vec3 uBorde;\nvarying float vLargo;\nvarying float vDistC;\nvarying float vLado;\n' + sh.fragmentShader
       .replace('#include <opaque_fragment>', `#include <opaque_fragment>
-  if (vLargo > uAvance) discard;
-  gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0), smoothstep(uAvance - 60.0, uAvance, vLargo) * .7);   // la punta, más clara
-  gl_FragColor.a *= .92 * smoothstep(40.0, 160.0, vDistC);`);
+  float l = abs(vLado);
+  float borde = smoothstep(.56, .7, l);                                   // el borde oscuro, a los lados
+  vec3 col = mix(uNucleo, uBorde, borde);
+  float hecho = step(vLargo, uAvance);
+  // flechas (en V hacia delante) cada 45 m en lo recorrido
+  float f = fract((vLargo + l * 16.0) / 45.0);
+  float flecha = smoothstep(.0, .04, f) * (1.0 - smoothstep(.2, .26, f)) * (1.0 - borde);
+  col = mix(col, vec3(1.0), flecha * .8 * hecho);
+  col = mix(col, vec3(1.0), smoothstep(uAvance - 60.0, uAvance, vLargo) * .6 * hecho);   // la punta, más clara
+  // por delante: el mismo trazo, apagado
+  col = mix(col, mix(uNucleo, vec3(1.0), .35), (1.0 - hecho) * (1.0 - borde) * .5);
+  float alfa = mix(.38, .96, hecho) * smoothstep(8.0, 40.0, vDistC);
+  gl_FragColor = vec4(col, alfa);`);
   };
   cMat.customProgramCacheKey = () => 'sierra-cinta';
   const cinta = new THREE.Mesh(cGeo, cMat);
