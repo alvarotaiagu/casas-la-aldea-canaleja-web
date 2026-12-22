@@ -169,7 +169,10 @@ export async function crearEscena({ lienzo, rotulosEl, meta, base, version, movi
     uNucleo: { value: new THREE.Color('#5FE0D6') },   // turquesa claro (familia de --teal-claro, más vivo)
     uBorde: { value: new THREE.Color('#073B3D') },    // borde oscuro
   };
-  const cMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false, fog: false, toneMapped: false,
+  // dos pasadas con el mismo trazo: la normal (la tapan las lomas) y una «fantasma» encima de todo, tenue,
+  // para que se vea por dónde sigue el camino detrás de un cerro
+  const hazMatCinta = fantasma => {
+  const cMat = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false, depthTest: !fantasma, fog: false, toneMapped: false,
     polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
   cMat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, uCinta);
@@ -180,7 +183,8 @@ export async function crearEscena({ lienzo, rotulosEl, meta, base, version, movi
     float d = distance((modelMatrix * vec4(position, 1.0)).xyz, cameraPosition);
     float extra = max(0.0, d * ${chico ? '0.0036' : '0.0028'} - ${(ANCHO / 2).toFixed(1)});
     transformed.xz += aLat * extra;
-    transformed.y += extra * 0.4 + d * 0.001;
+    // y más alta con la distancia: a 1–2 km la profundidad ya no distingue 2,5 m y el trazo salía a rayas
+    transformed.y += extra * 0.4 + 1.5 + d * 0.005;
   }`)
       .replace('#include <project_vertex>', '#include <project_vertex>\n  vDistC = -mvPosition.z; vLargo = aLargo; vLado = aLado;');
     sh.fragmentShader = 'uniform float uAvance;\nuniform vec3 uNucleo;\nuniform vec3 uBorde;\nvarying float vLargo;\nvarying float vDistC;\nvarying float vLado;\n' + sh.fragmentShader
@@ -196,11 +200,16 @@ export async function crearEscena({ lienzo, rotulosEl, meta, base, version, movi
   col = mix(col, vec3(1.0), smoothstep(uAvance - 60.0, uAvance, vLargo) * .6 * hecho);   // la punta, más clara
   // por delante: el mismo trazo, apagado
   col = mix(col, mix(uNucleo, vec3(1.0), .35), (1.0 - hecho) * (1.0 - borde) * .5);
-  float alfa = mix(.38, .96, hecho) * smoothstep(8.0, 40.0, vDistC);
+  float alfa = mix(.55, .96, hecho) * smoothstep(8.0, 40.0, vDistC) * ${fantasma ? '.28' : '1.0'};
   gl_FragColor = vec4(col, alfa);`);
   };
-  cMat.customProgramCacheKey = () => 'sierra-cinta';
-  const cinta = new THREE.Mesh(cGeo, cMat);
+  cMat.customProgramCacheKey = () => 'sierra-cinta' + (fantasma ? '-f' : '');
+  return cMat;
+  };
+  const cintaF = new THREE.Mesh(cGeo, hazMatCinta(true));
+  cintaF.renderOrder = 1; cintaF.frustumCulled = false;
+  escena.add(cintaF);
+  const cinta = new THREE.Mesh(cGeo, hazMatCinta(false));
   cinta.renderOrder = 2; cinta.frustumCulled = false;
   escena.add(cinta);
 
