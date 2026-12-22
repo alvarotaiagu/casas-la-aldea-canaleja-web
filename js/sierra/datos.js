@@ -76,18 +76,49 @@ export function rumboSierra(meta, desde = [0, 0]) {
   return p ? rumboDe(p.x - desde[0], p.z - desde[1]) : 165;
 }
 
-/** El camino: la cámara a `alto` m sobre la carretera en el punto t (0–1), mirando por delante; al final, a la sierra. */
+/* La pista de la cámara: el trazado de la carretera suavizado (gaussiana de σ ≈ 140 m) y una altura de vuelo
+   suavizada que nunca queda por debajo de la que pide el terreno. La cinta sigue la carretera real; la cámara,
+   esta pista: así no copia cada curva ni da saltos de altura cuando cambia la loma más alta de delante.
+   Se calcula una vez por camino (y por alturaEn) y se guarda en cam. */
+function gauss(v, sigma) {
+  const R = Math.ceil(sigma * 3), w = [], n = v.length, out = new Float32Array(n);
+  for (let j = -R; j <= R; j++) w.push(Math.exp(-(j * j) / (2 * sigma * sigma)));
+  for (let i = 0; i < n; i++) {
+    let s = 0, ws = 0;
+    for (let j = -R; j <= R; j++) { const k = Math.min(n - 1, Math.max(0, i + j)); s += v[k] * w[j + R]; ws += w[j + R]; }
+    out[i] = s / ws;
+  }
+  return out;
+}
+function pista(cam, alturaEn) {
+  if (cam._pista && cam._pista.alturaEn === alturaEn) return cam._pista;
+  const n = cam.n, paso = cam.paso, X = new Float32Array(n), Z = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const q = cam.punto(i * paso); X[i] = q[0]; Z[i] = q[1]; }
+  const sp = Math.round(140 / paso), sx = gauss(X, sp), sz = gauss(Z, sp);
+  // el suelo bajo la pista (y 60 m alrededor), luego el máximo en ±R y una gaussiana truncada a ±R:
+  // cada valor que entra en la media ya es ≥ el suelo de aquí, así que la media tampoco baja de él
+  const crudo = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    let m = alturaEn(sx[i], sz[i]);
+    for (const [dx, dz] of [[60, 0], [-60, 0], [0, 60], [0, -60]]) m = Math.max(m, alturaEn(sx[i] + dx, sz[i] + dz) - 15);
+    crudo[i] = m;
+  }
+  const sh = Math.round(100 / paso), R = sh * 3, maxi = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let m = -Infinity; for (let j = Math.max(0, i - R); j <= Math.min(n - 1, i + R); j++) m = Math.max(m, crudo[j]); maxi[i] = m; }
+  const suelo = gauss(maxi, sh);
+  const muestra = (a, s) => { const f = Math.min(n - 1.0001, Math.max(0, s / paso)), i = f | 0, t = f - i; return a[i] + (a[i + 1] - a[i]) * t; };
+  cam._pista = { alturaEn, x: s => muestra(sx, s), z: s => muestra(sz, s), suelo: s => muestra(suelo, s) };
+  return cam._pista;
+}
+
+/** El camino: la cámara a `alto` m sobre la pista suavizada en el punto t (0–1), mirando por delante; al final, a la sierra. */
 export function poseCamino(meta, alturaEn, t, cam = camino(meta)) {
-  const c = meta.camaras.camino;
-  const s = t * cam.L, p = cam.punto(s);
-  // el rumbo, suavizado: hacia la media de los puntos de 200 a 1.000 m por delante (las curvas no dan tirones)
-  let mx = 0, mz = 0, k = 0;
-  for (let d = 200; d <= 1000; d += 50) { const q = cam.punto(Math.min(cam.L, s + d)); mx += q[0]; mz += q[1]; k++; }
-  mx /= k; mz /= k;
+  const c = meta.camaras.camino, P = pista(cam, alturaEn);
+  const s = t * cam.L, p = [P.x(s), P.z(s)];
+  // el rumbo: hacia un punto 350 m por delante en la pista suavizada (no hacia cada curva de la carretera)
+  const sa = Math.min(cam.L, s + 350), mx = P.x(sa), mz = P.z(sa);
   let rumbo = Math.hypot(mx - p[0], mz - p[1]) > 20 ? rumboDe(mx - p[0], mz - p[1]) : rumboSierra(meta, p);
-  // el suelo: el más alto entre aquí y 120 m por delante (la cámara no roza las lomas)
-  let suelo = alturaEn(p[0], p[1]);
-  for (let d = 30; d <= 120; d += 30) { const q = cam.punto(Math.min(cam.L, s + d)); suelo = Math.max(suelo, alturaEn(q[0], q[1]) - 15); }
+  const suelo = P.suelo(s);
   let elev = -c.baja, alto = c.alto;
   // en el último 25 %, la mirada se va de la carretera a la sierra y la cámara sube por encima del cerro del castillo
   // (desde la plaza de Alcaraz, el cerro tapa la sierra)

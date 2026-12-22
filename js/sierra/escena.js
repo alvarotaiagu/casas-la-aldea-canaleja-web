@@ -245,7 +245,7 @@ export async function crearEscena({ lienzo, rotulosEl, meta, base, version, movi
   let giroV = 0;
   let viaje = null;                       // el recorrido del camino: { t, dur }
   let rumboOrbita = poseA.rumbo;
-  const DUR_CAMINO = 11;                  // s para los 7 km
+  const DUR_CAMINO = 18;                  // s para los 7 km (con 11 iba a casi 1 km/s en el centro y cualquier quiebro temblaba)
   function aplicarPose(p) {
     camara.position.set(...p.pos);
     const { f, u: up } = D.ejes(p);
