@@ -1,0 +1,804 @@
+{
+ "casas": {
+  "tejas": [
+   {
+    "nombre": "tejas-1",
+    "estancia": "Fuera",
+    "origen": "tejas-28",
+    "alt": "El rótulo «Casa Las Tejas» sobre la puerta de madera, bajo una viga",
+    "p": {
+     "fichero": "tejas-1-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "tejas-1-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "tejas-2",
+    "estancia": "Salón",
+    "origen": "tejas-27",
+    "alt": "El salón comedor de Las Tejas: vigas de madera, chimenea de ladrillo, sofá y la mesa larga",
+    "p": {
+     "fichero": "tejas-2-p.webp",
+     "w": 800,
+     "h": 362
+    },
+    "g": {
+     "fichero": "tejas-2-g.webp",
+     "w": 1600,
+     "h": 724
+    }
+   },
+   {
+    "nombre": "tejas-3",
+    "estancia": "Salón",
+    "origen": "tejas-1",
+    "alt": "La chimenea de ladrillo con un reloj encima, la mesa baja y los sillones",
+    "p": {
+     "fichero": "tejas-3-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "tejas-3-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "tejas-4",
+    "estancia": "Salón",
+    "origen": "tejas-6",
+    "alt": "Dos sillones de piel frente a la chimenea",
+    "p": {
+     "fichero": "tejas-4-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "tejas-4-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "tejas-5",
+    "estancia": "Cocina",
+    "origen": "tejas-7",
+    "alt": "La cocina: muebles de madera, placa de gas, campana y lavavajillas",
+    "p": {
+     "fichero": "tejas-5-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "tejas-5-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "tejas-6",
+    "estancia": "Dormitorios",
+    "origen": "tejas-8",
+    "alt": "Dormitorio de matrimonio con cabecero de forja y techo de vigas",
+    "p": {
+     "fichero": "tejas-6-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "tejas-6-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "tejas-7",
+    "estancia": "Dormitorios",
+    "origen": "tejas-21",
+    "alt": "Dormitorio con tres camas de madera en fila y toallas preparadas",
+    "p": {
+     "fichero": "tejas-7-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "tejas-7-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "tejas-8",
+    "estancia": "Dormitorios",
+    "origen": "tejas-18",
+    "alt": "Dormitorio con dos camas de madera bajo el techo de vigas",
+    "p": {
+     "fichero": "tejas-8-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "tejas-8-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "tejas-9",
+    "estancia": "Baño",
+    "origen": "tejas-17",
+    "alt": "El baño, con azulejo verde, lavabo con mueble y mampara",
+    "p": {
+     "fichero": "tejas-9-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "tejas-9-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   }
+  ],
+  "bodega": [
+   {
+    "nombre": "bodega-1",
+    "estancia": "Salón",
+    "origen": "bodega-1",
+    "alt": "El salón de La Bodega: chimenea de ladrillo con reloj, televisión y la mesa de madera",
+    "p": {
+     "fichero": "bodega-1-p.webp",
+     "w": 800,
+     "h": 450
+    },
+    "g": {
+     "fichero": "bodega-1-g.webp",
+     "w": 1600,
+     "h": 900
+    }
+   },
+   {
+    "nombre": "bodega-2",
+    "estancia": "Salón",
+    "origen": "bodega-5",
+    "alt": "El comedor junto a la pared de piedra, con dos sillones y la cocina al fondo",
+    "p": {
+     "fichero": "bodega-2-p.webp",
+     "w": 800,
+     "h": 450
+    },
+    "g": {
+     "fichero": "bodega-2-g.webp",
+     "w": 1600,
+     "h": 900
+    }
+   },
+   {
+    "nombre": "bodega-3",
+    "estancia": "Cocina",
+    "origen": "bodega-4",
+    "alt": "La cocina: muebles de madera, lavadora, lavavajillas, microondas y ventana",
+    "p": {
+     "fichero": "bodega-3-p.webp",
+     "w": 800,
+     "h": 450
+    },
+    "g": {
+     "fichero": "bodega-3-g.webp",
+     "w": 1600,
+     "h": 900
+    }
+   },
+   {
+    "nombre": "bodega-4",
+    "estancia": "Dormitorios",
+    "origen": "bodega-2",
+    "alt": "Dormitorio de matrimonio con cabecero de madera y mesillas",
+    "p": {
+     "fichero": "bodega-4-p.webp",
+     "w": 800,
+     "h": 450
+    },
+    "g": {
+     "fichero": "bodega-4-g.webp",
+     "w": 1600,
+     "h": 900
+    }
+   },
+   {
+    "nombre": "bodega-5",
+    "estancia": "Dormitorios",
+    "origen": "bodega-7",
+    "alt": "Dormitorio con dos camas de forja y cortinas de ganchillo",
+    "p": {
+     "fichero": "bodega-5-p.webp",
+     "w": 800,
+     "h": 450
+    },
+    "g": {
+     "fichero": "bodega-5-g.webp",
+     "w": 1600,
+     "h": 900
+    }
+   },
+   {
+    "nombre": "bodega-6",
+    "estancia": "Dormitorios",
+    "origen": "bodega-6",
+    "alt": "Dormitorio con dos camas y una cómoda de madera",
+    "p": {
+     "fichero": "bodega-6-p.webp",
+     "w": 800,
+     "h": 450
+    },
+    "g": {
+     "fichero": "bodega-6-g.webp",
+     "w": 1600,
+     "h": 900
+    }
+   },
+   {
+    "nombre": "bodega-7",
+    "estancia": "Baño",
+    "origen": "bodega-8",
+    "alt": "El baño, con ducha de mampara, lavabo y ventana",
+    "p": {
+     "fichero": "bodega-7-p.webp",
+     "w": 800,
+     "h": 450
+    },
+    "g": {
+     "fichero": "bodega-7-g.webp",
+     "w": 1600,
+     "h": 900
+    }
+   }
+  ],
+  "callejon": [
+   {
+    "nombre": "callejon-1",
+    "estancia": "Fuera",
+    "origen": "callejon-1",
+    "alt": "La fachada de El Callejón en la calle, con flores en primer plano",
+    "p": {
+     "fichero": "callejon-1-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "callejon-1-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "callejon-2",
+    "estancia": "Salón",
+    "origen": "callejon-28",
+    "alt": "El salón de El Callejón bajo el techo de vigas, con la mesa, el sofá y la nevera",
+    "p": {
+     "fichero": "callejon-2-p.webp",
+     "w": 800,
+     "h": 466
+    },
+    "g": {
+     "fichero": "callejon-2-g.webp",
+     "w": 1600,
+     "h": 931
+    }
+   },
+   {
+    "nombre": "callejon-3",
+    "estancia": "Salón",
+    "origen": "callejon-16",
+    "alt": "El sofá y la mesa baja bajo el techo inclinado de vigas",
+    "p": {
+     "fichero": "callejon-3-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "callejon-3-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "callejon-4",
+    "estancia": "Cocina",
+    "origen": "callejon-13",
+    "alt": "La cocina, con muebles verdes, horno, microondas y lavadora",
+    "p": {
+     "fichero": "callejon-4-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "callejon-4-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "callejon-5",
+    "estancia": "Dormitorio",
+    "origen": "callejon-19",
+    "alt": "La cama de matrimonio con colcha morada y las toallas preparadas",
+    "p": {
+     "fichero": "callejon-5-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "callejon-5-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "callejon-6",
+    "estancia": "Dormitorio",
+    "origen": "callejon-17",
+    "alt": "El dormitorio bajo el techo de vigas, con una lámpara de brazos",
+    "p": {
+     "fichero": "callejon-6-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "callejon-6-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "callejon-7",
+    "estancia": "Baño",
+    "origen": "callejon-11",
+    "alt": "El baño, con cabina de ducha",
+    "p": {
+     "fichero": "callejon-7-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "callejon-7-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   }
+  ],
+  "palomar": [
+   {
+    "nombre": "palomar-1",
+    "estancia": "Fuera",
+    "origen": "palomar-20",
+    "alt": "El porche de El Palomar visto desde la puerta, con suelo de baldosa",
+    "p": {
+     "fichero": "palomar-1-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "palomar-1-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "palomar-2",
+    "estancia": "Salón",
+    "origen": "palomar-4",
+    "alt": "El salón de El Palomar: chimenea de piedra, sillones, sofá y mesa baja",
+    "p": {
+     "fichero": "palomar-2-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "palomar-2-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "palomar-3",
+    "estancia": "Salón",
+    "origen": "palomar-3",
+    "alt": "La chimenea de piedra y el arco de ladrillo, con la mesa baja delante",
+    "p": {
+     "fichero": "palomar-3-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "palomar-3-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "palomar-4",
+    "estancia": "Salón",
+    "origen": "palomar-6",
+    "alt": "La mesa de comedor junto al arco de ladrillo, con la chimenea y el sofá detrás",
+    "p": {
+     "fichero": "palomar-4-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "palomar-4-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "palomar-5",
+    "estancia": "Cocina",
+    "origen": "palomar-8",
+    "alt": "La cocina: nevera, lavadora, placa y muebles de madera",
+    "p": {
+     "fichero": "palomar-5-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "palomar-5-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "palomar-6",
+    "estancia": "Dormitorios",
+    "origen": "palomar-14",
+    "alt": "Dormitorio con dos camas de madera y un cuadro de azulejos",
+    "p": {
+     "fichero": "palomar-6-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "palomar-6-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "palomar-7",
+    "estancia": "Dormitorios",
+    "origen": "palomar-15",
+    "alt": "Dormitorio con cama de forja bajo el techo de vigas",
+    "p": {
+     "fichero": "palomar-7-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "palomar-7-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "palomar-8",
+    "estancia": "Baño",
+    "origen": "palomar-10",
+    "alt": "El baño, con cabina de ducha y lavabo con mueble",
+    "p": {
+     "fichero": "palomar-8-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "palomar-8-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   }
+  ],
+  "higuera": [
+   {
+    "nombre": "higuera-1",
+    "estancia": "Fuera",
+    "origen": "higuera-2",
+    "alt": "El rótulo «Casa La Higuera» en una viga, sobre la pared encalada",
+    "p": {
+     "fichero": "higuera-1-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "higuera-1-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "higuera-2",
+    "estancia": "Salón",
+    "origen": "higuera-4",
+    "alt": "La chimenea de La Higuera, un sillón junto a la ventana y la televisión",
+    "p": {
+     "fichero": "higuera-2-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "higuera-2-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "higuera-3",
+    "estancia": "Salón",
+    "origen": "higuera-9",
+    "alt": "El salón bajo las vigas: sofá y chimenea de piedra",
+    "p": {
+     "fichero": "higuera-3-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "higuera-3-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "higuera-4",
+    "estancia": "Cocina",
+    "origen": "higuera-7",
+    "alt": "La cocina: nevera, microondas, lavadora y muebles de madera",
+    "p": {
+     "fichero": "higuera-4-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "higuera-4-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   },
+   {
+    "nombre": "higuera-5",
+    "estancia": "Dormitorios",
+    "origen": "higuera-32",
+    "alt": "Dormitorio de matrimonio con la pared de piedra y un armario de madera",
+    "p": {
+     "fichero": "higuera-5-p.webp",
+     "w": 800,
+     "h": 591
+    },
+    "g": {
+     "fichero": "higuera-5-g.webp",
+     "w": 1600,
+     "h": 1182
+    }
+   },
+   {
+    "nombre": "higuera-6",
+    "estancia": "Dormitorios",
+    "origen": "higuera-15",
+    "alt": "Dormitorio con dos camas de madera",
+    "p": {
+     "fichero": "higuera-6-p.webp",
+     "w": 800,
+     "h": 360
+    },
+    "g": {
+     "fichero": "higuera-6-g.webp",
+     "w": 1600,
+     "h": 720
+    }
+   },
+   {
+    "nombre": "higuera-7",
+    "estancia": "Baño",
+    "origen": "higuera-8",
+    "alt": "El baño, con ducha de mampara, inodoro y lavabo",
+    "p": {
+     "fichero": "higuera-7-p.webp",
+     "w": 560,
+     "h": 1244
+    },
+    "g": {
+     "fichero": "higuera-7-g.webp",
+     "w": 720,
+     "h": 1600
+    }
+   }
+  ]
+ },
+ "jardin": {
+  "verano": {
+   "nombre": "verano",
+   "origen": "pisa-27",
+   "alt": "La piscina al aire libre en verano, con el césped, las sombrillas de brezo y la cubierta recogida al fondo",
+   "p": {
+    "fichero": "verano-p.webp",
+    "w": 800,
+    "h": 600
+   },
+   "g": {
+    "fichero": "verano-g.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  },
+  "cubierta": {
+   "nombre": "cubierta",
+   "origen": "jardin-21",
+   "alt": "La cubierta blanca de la piscina, recogida, con bancos dentro y las tumbonas al lado",
+   "p": {
+    "fichero": "cubierta-p.webp",
+    "w": 800,
+    "h": 360
+   },
+   "g": {
+    "fichero": "cubierta-g.webp",
+    "w": 1600,
+    "h": 720
+   }
+  },
+  "borde": {
+   "nombre": "borde",
+   "origen": "pisa-24",
+   "alt": "El borde de la piscina con la escalera, el andén de barro y la casa detrás",
+   "p": {
+    "fichero": "borde-p.webp",
+    "w": 800,
+    "h": 600
+   },
+   "g": {
+    "fichero": "borde-g.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  },
+  "tumbonas": {
+   "nombre": "tumbonas",
+   "origen": "jardin-17",
+   "alt": "Sillas verdes y tumbonas bajo un sombrajo, junto a la piscina",
+   "p": {
+    "fichero": "tumbonas-p.webp",
+    "w": 800,
+    "h": 360
+   },
+   "g": {
+    "fichero": "tumbonas-g.webp",
+    "w": 1600,
+    "h": 720
+   }
+  },
+  "fuente": {
+   "nombre": "fuente",
+   "origen": "pisa-18",
+   "alt": "La fuente de piedra bajo los plátanos, con macetas",
+   "p": {
+    "fichero": "fuente-p.webp",
+    "w": 800,
+    "h": 600
+   },
+   "g": {
+    "fichero": "fuente-g.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  },
+  "patio": {
+   "nombre": "patio",
+   "origen": "pisa-20",
+   "alt": "El patio empedrado con un olivo en el centro, la barbacoa y una mesa de merendero",
+   "p": {
+    "fichero": "patio-p.webp",
+    "w": 800,
+    "h": 600
+   },
+   "g": {
+    "fichero": "patio-g.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  },
+  "columpios": {
+   "nombre": "columpios",
+   "origen": "pisa-19",
+   "alt": "El parque infantil en el césped: columpios, un tobogán pequeño y una casita",
+   "p": {
+    "fichero": "columpios-p.webp",
+    "w": 800,
+    "h": 600
+   },
+   "g": {
+    "fichero": "columpios-g.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  },
+  "barbacoa": {
+   "nombre": "barbacoa",
+   "origen": "pisb-28",
+   "alt": "Una parrilla con brasas en la barbacoa de obra",
+   "p": {
+    "fichero": "barbacoa-p.webp",
+    "w": 800,
+    "h": 360
+   },
+   "g": {
+    "fichero": "barbacoa-g.webp",
+    "w": 1600,
+    "h": 720
+   }
+  },
+  "banco": {
+   "nombre": "banco",
+   "origen": "pisa-28",
+   "alt": "Bancos de piedra bajo un arco de parra, con la piscina al fondo",
+   "p": {
+    "fichero": "banco-p.webp",
+    "w": 800,
+    "h": 600
+   },
+   "g": {
+    "fichero": "banco-g.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  },
+  "fachada": {
+   "nombre": "fachada",
+   "origen": "fachada-30.jpg",
+   "alt": "Una de las casas: escalera de piedra hasta el porche de madera, con dos puertas y la parra al lado",
+   "p": {
+    "fichero": "fachada-p.webp",
+    "w": 800,
+    "h": 360
+   },
+   "g": {
+    "fichero": "fachada-g.webp",
+    "w": 1600,
+    "h": 720
+   }
+  },
+  "porche": {
+   "nombre": "porche",
+   "origen": "porche-21.jpg",
+   "alt": "El patio de piedra con el olivo en su arriate y una casa con porche al fondo",
+   "p": {
+    "fichero": "porche-p.webp",
+    "w": 800,
+    "h": 600
+   },
+   "g": {
+    "fichero": "porche-g.webp",
+    "w": 1600,
+    "h": 1200
+   }
+  },
+  "atardecer": {
+   "nombre": "atardecer",
+   "origen": "atardecer-23.jpg",
+   "alt": "Atardecer sobre la sierra desde el jardín, con las sillas junto a la piscina iluminada",
+   "p": {
+    "fichero": "atardecer-p.webp",
+    "w": 800,
+    "h": 360
+   },
+   "g": {
+    "fichero": "atardecer-g.webp",
+    "w": 1600,
+    "h": 720
+   }
+  }
+ }
+}

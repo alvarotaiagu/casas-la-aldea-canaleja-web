@@ -1,0 +1,8 @@
+# material de trabajo: no se publica (como en las demás webs)
+ref/
+ENCARGO.md
+PENDIENTES.md
+SIERRA.md
+# cachés
+scripts/__pycache__/
+node_modules/

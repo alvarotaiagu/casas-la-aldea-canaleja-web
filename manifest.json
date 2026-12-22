@@ -1,0 +1,22 @@
+{
+  "name": "Casas La Aldea",
+  "short_name": "La Aldea",
+  "description": "Cinco casas rurales de piedra con piscina en Canaleja (Alcaraz, Albacete).",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EAE4D9",
+  "theme_color": "#111715",
+  "icons": [
+    {
+      "src": "marca/sello-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "marca/sello-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

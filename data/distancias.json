@@ -1,0 +1,57 @@
+{
+ "desde": {
+  "nombre": "Casas La Aldea (Calle El Rollo, 10, Canaleja)",
+  "lat": 38.699718,
+  "lon": -2.532168,
+  "nota": "La piscina de la parcela catastral 0737101WH4803N (ver SIERRA.md)"
+ },
+ "fecha": "2026-12-22",
+ "fuente": "Rutas en coche de OSRM sobre OpenStreetMap (© colaboradores de OSM, ODbL); destinos de Nominatim. Tiempos sin tráfico: orientativos.",
+ "sitios": [
+  {
+   "nombre": "Alcaraz (plaza Mayor)",
+   "tipo": "pueblo",
+   "km": 7.1,
+   "minutos": 10,
+   "lat": 38.664771,
+   "lon": -2.491103,
+   "fuente": "OSRM (OpenStreetMap); destino OSM way/159640675"
+  },
+  {
+   "nombre": "Riópar",
+   "tipo": "pueblo",
+   "km": 43.4,
+   "minutos": 41,
+   "lat": 38.498848,
+   "lon": -2.417598,
+   "fuente": "OSRM (OpenStreetMap); destino OSM relation/346678"
+  },
+  {
+   "nombre": "Nacimiento del río Mundo (aparcamiento de Los Chorros)",
+   "tipo": "paraje",
+   "km": 50.6,
+   "minutos": 50,
+   "lat": 38.468676,
+   "lon": -2.45667,
+   "fuente": "OSRM (OpenStreetMap); destino OSM way/190213451"
+  },
+  {
+   "nombre": "Estación de tren de Albacete",
+   "tipo": "tren",
+   "km": 86.7,
+   "minutos": 69,
+   "lat": 39.000106,
+   "lon": -1.847348,
+   "fuente": "OSRM (OpenStreetMap); destino OSM node/11016395831"
+  },
+  {
+   "nombre": "Albacete",
+   "tipo": "ciudad",
+   "km": 87.2,
+   "minutos": 70,
+   "lat": 38.995092,
+   "lon": -1.855915,
+   "fuente": "OSRM (OpenStreetMap); destino OSM relation/346317"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+/* Casas La Aldea · portada C «Agua templada»: la piscina de noche, con agua que se mueve al tocarla y el
+   tiempo de ahora. Del boceto (ref/bocetos/css/c.css). Alturas con var(--alto) (px, del <head>). */
+.pc { position: relative; height: calc(var(--alto) * 2.2); background: var(--noche); color: var(--claro); }
+.pc-escena { position: sticky; top: 0; height: var(--alto); overflow: hidden; }
+
+/* la foto se encuadra en la piscina: en el móvil se ve el agua de cerca */
+.pc-foto { position: absolute; inset: 0; transform-origin: 43% 76%; will-change: transform; }
+.pc-img { width: 100%; height: 100%; object-fit: cover; object-position: 43% 70%; }
+.pc-agua { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.pc-con-agua .pc-img { visibility: hidden; }
+.pc-frio { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+.pc-escena::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgb(10 14 22 / .8) 0%, rgb(10 14 22 / .62) 34%, rgb(10 14 22 / .24) 56%, rgb(10 14 22 / 0) 66%, rgb(10 14 22 / .35) 100%);
+}
+
+.pc-texto-1 { position: absolute; z-index: 2; left: var(--margen); top: max(5.5rem, calc(var(--alto) * .15)); max-width: min(46rem, calc(100% - 2 * var(--margen))); }
+.pc-texto-1 h1 { font: 400 clamp(3.2rem, 8.6vw, 8rem)/.92 var(--f-titulo); letter-spacing: -.02em; margin: .8rem 0 1rem; }
+.pc-sub { margin: 0 0 1.5rem; max-width: 36ch; color: #E3E6E1; font-size: clamp(1.02rem, 1.35vw, 1.18rem); }
+.pc-ahora { color: var(--claro); background: rgb(10 14 22 / .6); padding: .42rem .85rem .42rem .6rem; border-radius: 999px; }
+.termometro { width: .5rem; height: .95rem; border-radius: 999px; border: 2px solid var(--teal-claro); position: relative; flex: none; }
+.termometro::after { content: ''; position: absolute; left: 1px; right: 1px; bottom: 1px; height: 45%; border-radius: 999px; background: var(--teal-claro); }
+
+.pc-texto-2 { position: absolute; z-index: 2; margin: 0; left: var(--margen); top: max(5.5rem, calc(var(--alto) * .16)); max-width: min(40rem, calc(100% - 2 * var(--margen))); opacity: 0; visibility: hidden; }
+.pc-texto-2 blockquote { margin: 0; }
+.pc-texto-2 blockquote p { margin: 0 0 1rem; font: 400 clamp(2.3rem, 5.4vw, 4.6rem)/1.02 var(--f-titulo); letter-spacing: -.015em; }
+.pc-texto-2 figcaption { color: #E3E6E1; max-width: 44ch; }
+
+.pc-pista { left: 50%; bottom: clamp(1.2rem, calc(var(--alto) * .05), 2.4rem); transform: translateX(-50%); }
+.pc-sin-agua .pc-pista, .pc-quieta .pc-pista { display: none; }
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .pc-texto-1 { top: 4.4rem; } .pc-texto-1 h1 { font-size: 3rem; margin: .4rem 0 .6rem; } .pc-sub { margin-bottom: .8rem; }
+}
+/* sin movimiento: una sola pantalla, sin viaje */
+.pc-quieta { height: var(--alto); }
+@media (prefers-reduced-motion: reduce) { .pc { height: var(--alto); } }

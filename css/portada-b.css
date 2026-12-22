@@ -1,0 +1,66 @@
+/* Casas La Aldea · portada B «La luz de ahora»: Canaleja desde el aire con la luz que hace allí en este
+   momento. Del boceto (ref/bocetos/css/b.css). Alturas con var(--alto) (px, del <head>). */
+.pb { position: relative; height: calc(var(--alto) * 2.6); background: var(--noche); color: var(--claro); }
+.pb-escena { position: sticky; top: 0; height: var(--alto); overflow: hidden; }
+
+/* la lámina es más ancha que la pantalla: se recorre de lado con el dedo */
+.pb-panorama { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
+.pb-panorama.pb-agarrado { cursor: grabbing; }
+.pb-lamina {
+  position: absolute; top: 0; left: 0; height: 100%;
+  width: max(100%, calc(var(--alto) * 2.2213));
+  transform-origin: 46% 64%; will-change: transform;
+}
+.pb-foto { width: 100%; height: 100%; max-width: none; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.pb-estrellas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* la chincheta marca la aldea; de noche es una luz cálida */
+.pb-chincheta { position: absolute; left: 46%; top: 64%; width: 0; height: 0; }
+.pb-chincheta i {
+  position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--teal-claro); box-shadow: 0 0 0 3px rgb(17 23 21 / .45);
+}
+.pb-chincheta i::after {
+  content: ''; position: absolute; inset: -10px; border-radius: 50%; border: 2px solid var(--teal-claro);
+  animation: pb-onda 2.4s var(--curva) infinite;
+}
+.pb-noche .pb-chincheta i { background-color: #F3C27A; }
+.pb-noche .pb-chincheta i::after { border-color: #F3C27A; }
+@keyframes pb-onda { from { transform: scale(.5); opacity: 1; } to { transform: scale(2.4); opacity: 0; } }
+
+/* velo para que el texto se lea sobre la foto */
+.pb-escena::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: linear-gradient(180deg, rgb(17 23 21 / .55) 0%, rgb(17 23 21 / 0) 20%, rgb(17 23 21 / 0) 34%, rgb(17 23 21 / .6) 56%, rgb(17 23 21 / .92) 100%);
+}
+
+/* la lente: un círculo que nace en la chincheta y se abre hasta enseñar la piscina */
+.pb-lente { position: absolute; inset: 0; clip-path: circle(0 at 50% 50%); z-index: 1; pointer-events: none; }
+.pb-lente img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: fill; will-change: transform; }
+
+.pb-texto-1, .pb-texto-2 {
+  position: absolute; z-index: 2; left: var(--margen);
+  bottom: clamp(1.6rem, calc(var(--alto) * .07), 4.2rem); max-width: min(44rem, calc(100% - 2 * var(--margen)));
+}
+.pb-texto-1 h1 { font: 400 clamp(3.2rem, 8.6vw, 8rem)/.92 var(--f-titulo); letter-spacing: -.02em; margin: .7rem 0 1rem; }
+.pb-sub { margin: 0 0 1.5rem; max-width: 38ch; color: #E3E6E1; font-size: clamp(1.02rem, 1.35vw, 1.18rem); }
+.pb-ahora { margin: 0; color: var(--claro); background: rgb(17 23 21 / .6); padding: .42rem .85rem .42rem .6rem; border-radius: 999px; }
+.pb-ahora .disco { width: .8rem; height: .8rem; border-radius: 50%; flex: none; background: #F2C46E; box-shadow: 0 0 0 3px rgb(242 196 110 / .25); }
+.pb-tarde .pb-ahora .disco { background: #F08A4B; box-shadow: 0 0 0 3px rgb(240 138 75 / .25); }
+.pb-noche .pb-ahora .disco { background: #DCE3F0; box-shadow: inset -4px -2px 0 #8C96AA; }
+
+.pb-texto-2 { opacity: 0; visibility: hidden; color: var(--claro); }
+.pb-grande { font: 400 clamp(2.4rem, 5.6vw, 4.8rem)/1 var(--f-titulo); margin: 0 0 .8rem; letter-spacing: -.015em; }
+.pb-texto-2 p:not(.pb-grande) { margin: 0; color: #E3E6E1; max-width: 46ch; }
+
+.pb-pista { right: var(--margen); bottom: clamp(1.6rem, calc(var(--alto) * .07), 4.2rem); }
+@media (max-width: 640px) { .pb-pista { bottom: auto; top: 5.4rem; } }
+@media (max-height: 560px) and (orientation: landscape) {
+  .pb-texto-1 h1 { font-size: 3rem; margin: .4rem 0 .6rem; } .pb-sub { margin-bottom: .8rem; }
+  .pb-pista { display: none; }
+}
+
+/* sin movimiento: una sola pantalla con la foto quieta (se sigue pudiendo arrastrar), sin viaje */
+.pb-quieta { height: var(--alto); }
+.pb-quieta .pb-chincheta i::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .pb { height: var(--alto); } .pb-chincheta i::after { animation: none; } }

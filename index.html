@@ -1,0 +1,759 @@
+<!doctype html>
+<!--
+  Casas La Aldea (Canaleja, Alcaraz, Albacete). PROPUESTA de web, sin publicar: no la ha encargado el negocio.
+  Datos de su web casaslaaldea.es, sus fichas y su Instagram (ref/DATOS.md); lo que falta, «por confirmar»
+  (PENDIENTES.md). Concepto, orden de secciones y reparto entre agentes: README.md y ENCARGO.md.
+-->
+<!-- Con ?revision sale el mando de la reunión (la portada); sin él, la web sale limpia con la portada C. solo-mando-portada -->
+<html lang="es" class="sin-js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casas La Aldea · cinco casas rurales de piedra con piscina en Canaleja, Alcaraz</title>
+<meta name="description" content="Cinco casas rurales de piedra en Canaleja, a 5 km de Alcaraz (Albacete), para 2 a 7 personas cada una y 24 en total. Piscina cubierta y climatizada de octubre a junio, jardín con barbacoas y mascotas sin suplemento.">
+<meta name="theme-color" content="#111715">
+<meta property="og:title" content="Casas La Aldea · Canaleja, Alcaraz">
+<meta property="og:description" content="Cinco casas de piedra con piscina climatizada en una aldea de la sierra de Alcaraz.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Canaleja desde el aire, con la sierra de Alcaraz detrás">
+<link rel="icon" href="marca/sello-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="marca/sello-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" href="fuentes/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fuentes/albert-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/piscina-noche-2048.webp" imagesrcset="img/piscina-noche-1280.webp 1280w, img/piscina-noche-2048.webp 2048w" imagesizes="230vw" fetchpriority="high"><!-- solo-portada-c -->
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/portada-c.css" id="css-portada">
+<link rel="stylesheet" href="css/sierra.css">
+<script>
+  /* Bloqueante y corto: el estado antes del primer pintado. */
+  (function () {
+    var h = document.documentElement, q = new URLSearchParams(location.search);
+    h.classList.remove('sin-js'); h.classList.add('js');
+    // el alto de la pantalla en px: lo rehace solo un cambio de tamaño de verdad (no la barra del móvil)
+    h.style.setProperty('--alto', innerHeight + 'px');
+    h.style.setProperty('--h1', (innerHeight / 100) + 'px');
+    // recargar a media portada: siempre desde arriba (salvo #ancla)
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (!location.hash) window.scrollTo(0, 0);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) h.classList.add('con-movimiento');
+    h.dataset.portada = 'c';
+    if (q.has('revision')) h.classList.add('revision'); // solo-mando-portada
+    // MANDO DE PORTADA (no viaja al cliente): solo con ?revision; la elección vive en la URL, nada en localStorage
+    var pedida = q.get('portada');
+    if (q.has('revision') && (pedida === 'a' || pedida === 'b')) {
+      h.dataset.portada = pedida;
+      var l = document.getElementById('css-portada'); if (l) l.href = 'css/portada-' + pedida + '.css';
+    }
+    // /MANDO DE PORTADA
+    // LUZ DE PORTADA B: la foto aérea con la luz de ahora en Canaleja (altura del sol, NOAA simplificada), antes de pintar
+    (function () {
+      var f = q.get('luz'), d = new Date(), j = d.getTime() / 86400000 + 2440587.5 - 2451545, rad = Math.PI / 180;
+      var g = (357.529 + .98560028 * j) * rad, k = 280.459 + .98564736 * j;
+      var L = (k + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * rad, e = 23.439 * rad;
+      var ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), de = Math.asin(Math.sin(e) * Math.sin(L));
+      var H = (((18.697374558 + 24.06570982441908 * j) % 24) * 15 - 2.532168) * rad - ra, la = 38.699718 * rad;
+      var alt = Math.asin(Math.sin(la) * Math.sin(de) + Math.cos(la) * Math.cos(de) * Math.cos(H)) / rad;
+      var m = alt < -4 ? 'noche' : alt < 8 ? 'tarde' : 'dia';
+      if (f === 'dia' || f === 'tarde' || f === 'noche') m = f;
+      h.classList.add('luz-' + m);
+      var s = m === 'dia' ? '' : '-' + m;
+      window.FOTO_LUZ = 'img/aldea-aire-2' + s + '-1280.webp 1280w, img/aldea-aire-2' + s + '-2048.webp 2048w';
+      if (h.dataset.portada === 'b') {
+        var p = document.createElement('link'); p.rel = 'preload'; p.as = 'image';
+        p.setAttribute('imagesrcset', window.FOTO_LUZ); p.setAttribute('imagesizes', '180vw'); p.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(p);
+      }
+    })();
+    // /LUZ DE PORTADA B
+  })();
+</script>
+</head>
+<body>
+<a class="saltar" href="#aldea">Saltar al contenido</a>
+
+<!-- ============ CABECERA (la portada le pide el tono con aldea:cabecera; sólida en cuanto la portada se va) ============ -->
+<header class="cab" id="cab">
+  <a class="marca" href="#portada" aria-label="Casas La Aldea, al principio">
+    <img src="marca/sello-256.png" srcset="marca/sello-256.png 256w, marca/sello-512.png 512w" sizes="48px" width="256" height="256" alt="">
+    <b>Casas La Aldea</b>
+  </a>
+  <nav class="menu" id="menu" aria-label="Secciones">
+    <ul>
+      <li><a href="#aldea">La aldea</a></li>
+      <li><a href="#casas">Las casas</a></li>
+      <li><a href="#piscina">Piscina y jardín</a></li>
+      <li><a href="#sierra">La sierra</a></li>
+      <li><a href="#alrededor">Alrededor</a></li>
+      <li><a href="#contacto">Preguntas</a></li>
+      <li class="solo-movil"><a href="#reservar">Ver fechas</a></li>
+    </ul>
+  </nav>
+  <a class="boton cab-boton" href="#reservar">Ver fechas</a>
+  <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-list"/></svg><span class="vh">Menú</span></button>
+</header>
+
+<main id="contenido">
+  <!-- ============ 0 · PORTADA: la elegida (A, B o C) monta aquí su DOM (js/portada-comun.js). La C viene ya pintada: su foto es el LCP ============ -->
+  <section class="portada" id="portada" aria-labelledby="titulo-portada">
+<!-- PORTADA C -->
+<div class="pc">
+  <div class="pc-escena">
+    <div class="pc-foto">
+      <img class="pc-img" src="img/piscina-noche-2048.webp" srcset="img/piscina-noche-1280.webp 1280w, img/piscina-noche-2048.webp 2048w" sizes="230vw" alt="La piscina de Casas La Aldea de noche, iluminada de azul, con la cubierta recogida al fondo y sombrillas de brezo" width="2048" height="922" fetchpriority="high">
+      <canvas class="pc-agua" aria-hidden="true"></canvas>
+      <canvas class="pc-frio" aria-hidden="true"></canvas>
+    </div>
+    <div class="pc-texto-1">
+      <p class="ahora pc-ahora" hidden><span class="termometro" aria-hidden="true"></span><span class="pc-ahora-texto"></span></p>
+      <h1 id="titulo-portada">Casas La Aldea</h1>
+      <p class="pc-sub">Cinco casas de piedra en Canaleja, a 5&nbsp;km de Alcaraz, con una piscina cubierta y climatizada de octubre a junio.</p>
+      <a class="boton claro" href="#casas">Ver las casas</a>
+    </div>
+    <p class="pista pc-pista" aria-hidden="true">Toca el agua</p>
+    <figure class="pc-texto-2" aria-hidden="true">
+      <blockquote><p>«Hoy nieva en Canaleja y la piscina calentita».</p></blockquote>
+      <figcaption>De su Instagram, el 9 de marzo de 2024. De octubre a junio la piscina va cubierta y climatizada; en verano, al aire libre.</figcaption>
+    </figure>
+  </div>
+</div>
+<!-- /PORTADA C -->
+  </section>
+  <div class="fin-portada" id="fin-portada" aria-hidden="true"></div>
+
+  <!-- ============ 1 · LA ALDEA ============ -->
+  <section class="seccion aldea" id="aldea" aria-labelledby="aldea-tit">
+    <div class="ancho aldea-rejilla">
+      <div class="aldea-texto">
+        <h2 class="titular" id="aldea-tit">Cinco casas de piedra en una aldea de Alcaraz</h2>
+        <p class="entradilla">Antiguas labranzas de piedra y madera, restauradas, alrededor de un jardín con piscina. Cada casa tiene su chimenea, su cocina y su porche, y se alquila sola o con las demás.</p>
+        <dl class="cifras">
+          <div><dt>casas</dt><dd>5</dd></div>
+          <div><dt>plazas en total</dt><dd data-dato-num="plazas">24</dd></div>
+          <div><dt>km a Alcaraz</dt><dd data-dato-num="kmAlcaraz">5</dd></div>
+        </dl>
+      </div>
+      <figure class="cita aparece">
+        <blockquote><p>«En Casas La Aldea, más que un hospedaje, te ofrecemos un hogar.»</p></blockquote>
+        <figcaption>De su web</figcaption>
+      </figure>
+      <button class="foto aldea-foto-1 aparece" type="button" data-foto="aldea-fachada" data-grande="img/jardin/fachada-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: una de las casas, con su escalera de piedra hasta el porche de madera"><img src="img/jardin/fachada-p.webp" srcset="img/jardin/fachada-p.webp 800w, img/jardin/fachada-g.webp 1600w" sizes="(min-width: 960px) 56vw, 92vw" width="800" height="360" alt="Una de las casas: escalera de piedra hasta el porche de madera, con dos puertas y la parra al lado" loading="lazy" decoding="async"></button>
+      <div class="aldea-lista aparece">
+        <ul class="hechos">
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-waves"/></svg><span><b>Piscina cubierta y climatizada</b> de octubre a junio, y al aire libre en verano.</span></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-dog"/></svg><span><b>Mascotas sin suplemento.</b></span></li>
+        </ul>
+        <h3>En todas las casas</h3>
+        <ul class="iconos">
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-chimenea"/></svg>Chimenea</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wind"/></svg>Aire acondicionado</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-wifi-high"/></svg>Wifi gratis</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-door-open"/></svg>Porche</li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-cooking-pot"/></svg>Cocina equipada</li>
+        </ul>
+        <h3>Incluido</h3>
+        <ul class="incluido">
+          <li>Ropa de cama y toallas, con productos básicos de limpieza.</li>
+          <li>Un cesto de leña de cortesía (el cesto extra, <span data-dato-num="extras.lenaCesto">10</span>&nbsp;€).</li>
+          <li>Paelleras, sartenes y parrillas para la barbacoa.</li>
+        </ul>
+      </div>
+      <button class="foto aldea-foto-2 aparece" type="button" data-foto="aldea-porche" data-grande="img/jardin/porche-g.webp" data-gw="1600" data-gh="1200" aria-label="Ver la foto: el patio de piedra con el olivo y una casa con porche"><img src="img/jardin/porche-p.webp" srcset="img/jardin/porche-p.webp 800w, img/jardin/porche-g.webp 1600w" sizes="(min-width: 960px) 30vw, 92vw" width="800" height="600" alt="El patio de piedra con el olivo en su arriate y una casa con porche al fondo" loading="lazy" decoding="async"></button>
+    </div>
+  </section>
+
+  <!-- ============ 2 · LAS CINCO CASAS (pestañas; sin JS, todas una debajo de otra) ============ -->
+  <section class="seccion casas" id="casas" aria-labelledby="casas-tit">
+    <div class="ancho">
+      <h2 class="titular" id="casas-tit">Las cinco casas</h2>
+      <p class="entradilla">De 2 a 7 personas cada una. Elige una para ver su ficha, sus precios y sus fotos, estancia por estancia.</p>
+
+      <div class="pestanas" role="tablist" aria-label="Las casas" hidden>
+        <button type="button" role="tab" id="tab-tejas" aria-controls="casa-tejas" aria-selected="true"><b>Las Tejas</b><span>7 personas</span></button>
+        <button type="button" role="tab" id="tab-bodega" aria-controls="casa-bodega" aria-selected="false" tabindex="-1"><b>La Bodega</b><span>7 personas</span></button>
+        <button type="button" role="tab" id="tab-palomar" aria-controls="casa-palomar" aria-selected="false" tabindex="-1"><b>El Palomar</b><span>4 personas</span></button>
+        <button type="button" role="tab" id="tab-higuera" aria-controls="casa-higuera" aria-selected="false" tabindex="-1"><b>La Higuera</b><span>4 personas</span></button>
+        <button type="button" role="tab" id="tab-callejon" aria-controls="casa-callejon" aria-selected="false" tabindex="-1"><b>El Callejón</b><span>2 personas</span></button>
+      </div>
+
+      <article class="casa" id="casa-tejas" data-casa="tejas" aria-labelledby="casa-tejas-tit">
+        <div class="casa-ficha">
+          <div class="casa-cabeza">
+            <h3 id="casa-tejas-tit">Las Tejas</h3>
+            <p>Tres dormitorios climatizados, salón con chimenea, cocina y un baño. Cuna gratis y cama supletoria por 20&nbsp;€.</p>
+          </div>
+          <dl class="casa-datos">
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Personas</dt><dd>7</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ruler"/></svg>Superficie</dt><dd>85&nbsp;m²</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg>Dormitorios</dt><dd>3</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shower"/></svg>Baños</dt><dd>1</dd></div>
+          </dl>
+          <div class="casa-precios">
+            <p class="casa-desde">Desde <b>175&nbsp;€</b> la noche, la casa entera</p>
+            <ul>
+              <li><span>Entre semana</span><b>175&nbsp;€</b></li>
+              <li><span>Viernes y sábado</span><b>210&nbsp;€</b></li>
+              <li><span>Festivos</span><b>280&nbsp;€</b></li>
+            </ul>
+            <p class="casa-nota">En agosto, mínimo 6 noches.</p>
+            <a class="boton" href="#reservar" data-casa="tejas">Ver fechas</a>
+          </div>
+        </div>
+<!-- GALERIA tejas -->
+        <div class="tira" data-serie="tejas" role="group" aria-label="Fotos de Las Tejas, por estancias">
+          <div class="tira-grupo">
+            <p class="tira-tit">Fuera</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="tejas-1" data-grande="img/casas/tejas-1-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: El rótulo «Casa Las Tejas» sobre la puerta de madera, bajo una viga"><img src="img/casas/tejas-1-p.webp" width="800" height="360" alt="El rótulo «Casa Las Tejas» sobre la puerta de madera, bajo una viga" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Salón</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="tejas-2" data-grande="img/casas/tejas-2-g.webp" data-gw="1600" data-gh="724" aria-label="Ver la foto: El salón comedor de Las Tejas: vigas de madera, chimenea de ladrillo, sofá y la mesa larga"><img src="img/casas/tejas-2-p.webp" width="800" height="362" alt="El salón comedor de Las Tejas: vigas de madera, chimenea de ladrillo, sofá y la mesa larga" loading="lazy" decoding="async"></button>
+            <button class="foto vertical" type="button" data-foto="tejas-3" data-grande="img/casas/tejas-3-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: La chimenea de ladrillo con un reloj encima, la mesa baja y los sillones"><img src="img/casas/tejas-3-p.webp" width="560" height="1244" alt="La chimenea de ladrillo con un reloj encima, la mesa baja y los sillones" loading="lazy" decoding="async"></button>
+            <button class="foto vertical" type="button" data-foto="tejas-4" data-grande="img/casas/tejas-4-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: Dos sillones de piel frente a la chimenea"><img src="img/casas/tejas-4-p.webp" width="560" height="1244" alt="Dos sillones de piel frente a la chimenea" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Cocina</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="tejas-5" data-grande="img/casas/tejas-5-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: La cocina: muebles de madera, placa de gas, campana y lavavajillas"><img src="img/casas/tejas-5-p.webp" width="560" height="1244" alt="La cocina: muebles de madera, placa de gas, campana y lavavajillas" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Dormitorios</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="tejas-6" data-grande="img/casas/tejas-6-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: Dormitorio de matrimonio con cabecero de forja y techo de vigas"><img src="img/casas/tejas-6-p.webp" width="560" height="1244" alt="Dormitorio de matrimonio con cabecero de forja y techo de vigas" loading="lazy" decoding="async"></button>
+            <button class="foto" type="button" data-foto="tejas-7" data-grande="img/casas/tejas-7-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: Dormitorio con tres camas de madera en fila y toallas preparadas"><img src="img/casas/tejas-7-p.webp" width="800" height="360" alt="Dormitorio con tres camas de madera en fila y toallas preparadas" loading="lazy" decoding="async"></button>
+            <button class="foto vertical" type="button" data-foto="tejas-8" data-grande="img/casas/tejas-8-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: Dormitorio con dos camas de madera bajo el techo de vigas"><img src="img/casas/tejas-8-p.webp" width="560" height="1244" alt="Dormitorio con dos camas de madera bajo el techo de vigas" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Baño</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="tejas-9" data-grande="img/casas/tejas-9-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: El baño, con azulejo verde, lavabo con mueble y mampara"><img src="img/casas/tejas-9-p.webp" width="560" height="1244" alt="El baño, con azulejo verde, lavabo con mueble y mampara" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+        </div>
+<!-- /GALERIA tejas -->
+      </article>
+
+      <article class="casa" id="casa-bodega" data-casa="bodega" aria-labelledby="casa-bodega-tit">
+        <div class="casa-ficha">
+          <div class="casa-cabeza">
+            <h3 id="casa-bodega-tit">La Bodega</h3>
+            <p>Tres dormitorios, salón con chimenea, cocina y un baño. Cuna gratis y cama supletoria por 20&nbsp;€.</p>
+          </div>
+          <dl class="casa-datos">
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Personas</dt><dd>7</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ruler"/></svg>Superficie</dt><dd>80&nbsp;m²</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg>Dormitorios</dt><dd>3</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shower"/></svg>Baños</dt><dd>1</dd></div>
+          </dl>
+          <div class="casa-precios">
+            <p class="casa-desde">Desde <b>175&nbsp;€</b> la noche, la casa entera</p>
+            <ul>
+              <li><span>Entre semana</span><b>175&nbsp;€</b></li>
+              <li><span>Viernes y sábado</span><b>210&nbsp;€</b></li>
+              <li><span>Festivos</span><b>280&nbsp;€</b></li>
+            </ul>
+            <p class="casa-nota">En agosto, mínimo 5 noches.</p>
+            <a class="boton" href="#reservar" data-casa="bodega">Ver fechas</a>
+          </div>
+        </div>
+<!-- GALERIA bodega -->
+        <div class="tira" data-serie="bodega" role="group" aria-label="Fotos de La Bodega, por estancias">
+          <div class="tira-grupo">
+            <p class="tira-tit">Salón</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="bodega-1" data-grande="img/casas/bodega-1-g.webp" data-gw="1600" data-gh="900" aria-label="Ver la foto: El salón de La Bodega: chimenea de ladrillo con reloj, televisión y la mesa de madera"><img src="img/casas/bodega-1-p.webp" width="800" height="450" alt="El salón de La Bodega: chimenea de ladrillo con reloj, televisión y la mesa de madera" loading="lazy" decoding="async"></button>
+            <button class="foto" type="button" data-foto="bodega-2" data-grande="img/casas/bodega-2-g.webp" data-gw="1600" data-gh="900" aria-label="Ver la foto: El comedor junto a la pared de piedra, con dos sillones y la cocina al fondo"><img src="img/casas/bodega-2-p.webp" width="800" height="450" alt="El comedor junto a la pared de piedra, con dos sillones y la cocina al fondo" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Cocina</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="bodega-3" data-grande="img/casas/bodega-3-g.webp" data-gw="1600" data-gh="900" aria-label="Ver la foto: La cocina: muebles de madera, lavadora, lavavajillas, microondas y ventana"><img src="img/casas/bodega-3-p.webp" width="800" height="450" alt="La cocina: muebles de madera, lavadora, lavavajillas, microondas y ventana" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Dormitorios</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="bodega-4" data-grande="img/casas/bodega-4-g.webp" data-gw="1600" data-gh="900" aria-label="Ver la foto: Dormitorio de matrimonio con cabecero de madera y mesillas"><img src="img/casas/bodega-4-p.webp" width="800" height="450" alt="Dormitorio de matrimonio con cabecero de madera y mesillas" loading="lazy" decoding="async"></button>
+            <button class="foto" type="button" data-foto="bodega-5" data-grande="img/casas/bodega-5-g.webp" data-gw="1600" data-gh="900" aria-label="Ver la foto: Dormitorio con dos camas de forja y cortinas de ganchillo"><img src="img/casas/bodega-5-p.webp" width="800" height="450" alt="Dormitorio con dos camas de forja y cortinas de ganchillo" loading="lazy" decoding="async"></button>
+            <button class="foto" type="button" data-foto="bodega-6" data-grande="img/casas/bodega-6-g.webp" data-gw="1600" data-gh="900" aria-label="Ver la foto: Dormitorio con dos camas y una cómoda de madera"><img src="img/casas/bodega-6-p.webp" width="800" height="450" alt="Dormitorio con dos camas y una cómoda de madera" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Baño</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="bodega-7" data-grande="img/casas/bodega-7-g.webp" data-gw="1600" data-gh="900" aria-label="Ver la foto: El baño, con ducha de mampara, lavabo y ventana"><img src="img/casas/bodega-7-p.webp" width="800" height="450" alt="El baño, con ducha de mampara, lavabo y ventana" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+        </div>
+<!-- /GALERIA bodega -->
+      </article>
+
+      <article class="casa" id="casa-palomar" data-casa="palomar" aria-labelledby="casa-palomar-tit">
+        <div class="casa-ficha">
+          <div class="casa-cabeza">
+            <h3 id="casa-palomar-tit">El Palomar</h3>
+            <p>Salón con chimenea, cocina, dormitorios climatizados y porche.</p>
+          </div>
+          <dl class="casa-datos">
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Personas</dt><dd>4</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ruler"/></svg>Superficie</dt><dd>75&nbsp;m²</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg>Dormitorios</dt><dd class="por-confirmar">por confirmar</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shower"/></svg>Baños</dt><dd class="por-confirmar">por confirmar</dd></div>
+          </dl>
+          <div class="casa-precios">
+            <p class="casa-desde">Desde <b>100&nbsp;€</b> la noche, la casa entera</p>
+            <ul>
+              <li><span>Entre semana <small>mínimo 2 noches</small></span><b>100&nbsp;€</b></li>
+              <li><span>Fin de semana <small>mínimo 3 noches</small></span><b>160&nbsp;€</b></li>
+            </ul>
+            <p class="casa-nota">Agosto: su web dice «estancia máxima de 6 noches». <span class="por-confirmar">Por confirmar.</span></p>
+            <a class="boton" href="#reservar" data-casa="palomar">Ver fechas</a>
+          </div>
+        </div>
+<!-- GALERIA palomar -->
+        <div class="tira" data-serie="palomar" role="group" aria-label="Fotos de El Palomar, por estancias">
+          <div class="tira-grupo">
+            <p class="tira-tit">Fuera</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="palomar-1" data-grande="img/casas/palomar-1-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: El porche de El Palomar visto desde la puerta, con suelo de baldosa"><img src="img/casas/palomar-1-p.webp" width="560" height="1244" alt="El porche de El Palomar visto desde la puerta, con suelo de baldosa" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Salón</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="palomar-2" data-grande="img/casas/palomar-2-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: El salón de El Palomar: chimenea de piedra, sillones, sofá y mesa baja"><img src="img/casas/palomar-2-p.webp" width="800" height="360" alt="El salón de El Palomar: chimenea de piedra, sillones, sofá y mesa baja" loading="lazy" decoding="async"></button>
+            <button class="foto vertical" type="button" data-foto="palomar-3" data-grande="img/casas/palomar-3-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: La chimenea de piedra y el arco de ladrillo, con la mesa baja delante"><img src="img/casas/palomar-3-p.webp" width="560" height="1244" alt="La chimenea de piedra y el arco de ladrillo, con la mesa baja delante" loading="lazy" decoding="async"></button>
+            <button class="foto" type="button" data-foto="palomar-4" data-grande="img/casas/palomar-4-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: La mesa de comedor junto al arco de ladrillo, con la chimenea y el sofá detrás"><img src="img/casas/palomar-4-p.webp" width="800" height="360" alt="La mesa de comedor junto al arco de ladrillo, con la chimenea y el sofá detrás" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Cocina</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="palomar-5" data-grande="img/casas/palomar-5-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: La cocina: nevera, lavadora, placa y muebles de madera"><img src="img/casas/palomar-5-p.webp" width="560" height="1244" alt="La cocina: nevera, lavadora, placa y muebles de madera" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Dormitorios</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="palomar-6" data-grande="img/casas/palomar-6-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: Dormitorio con dos camas de madera y un cuadro de azulejos"><img src="img/casas/palomar-6-p.webp" width="800" height="360" alt="Dormitorio con dos camas de madera y un cuadro de azulejos" loading="lazy" decoding="async"></button>
+            <button class="foto vertical" type="button" data-foto="palomar-7" data-grande="img/casas/palomar-7-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: Dormitorio con cama de forja bajo el techo de vigas"><img src="img/casas/palomar-7-p.webp" width="560" height="1244" alt="Dormitorio con cama de forja bajo el techo de vigas" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Baño</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="palomar-8" data-grande="img/casas/palomar-8-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: El baño, con cabina de ducha y lavabo con mueble"><img src="img/casas/palomar-8-p.webp" width="560" height="1244" alt="El baño, con cabina de ducha y lavabo con mueble" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+        </div>
+<!-- /GALERIA palomar -->
+      </article>
+
+      <article class="casa" id="casa-higuera" data-casa="higuera" aria-labelledby="casa-higuera-tit">
+        <div class="casa-ficha">
+          <div class="casa-cabeza">
+            <h3 id="casa-higuera-tit">La Higuera</h3>
+            <p>Dos dormitorios, salón con chimenea, cocina, baño completo y cama extra.</p>
+          </div>
+          <dl class="casa-datos">
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Personas</dt><dd>4</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ruler"/></svg>Superficie</dt><dd>70&nbsp;m²</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg>Dormitorios</dt><dd>2</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shower"/></svg>Baños</dt><dd>1</dd></div>
+          </dl>
+          <div class="casa-precios">
+            <p class="casa-desde">Desde <b>100&nbsp;€</b> la noche, la casa entera</p>
+            <ul>
+              <li><span>De domingo a jueves <small>mínimo 2 noches</small></span><b>100&nbsp;€</b></li>
+              <li><span>Fin de semana <small>mínimo 3 noches</small></span><b>160&nbsp;€</b></li>
+            </ul>
+            <p class="casa-nota">En agosto, mínimo 5 noches.</p>
+            <a class="boton" href="#reservar" data-casa="higuera">Ver fechas</a>
+          </div>
+        </div>
+<!-- GALERIA higuera -->
+        <div class="tira" data-serie="higuera" role="group" aria-label="Fotos de La Higuera, por estancias">
+          <div class="tira-grupo">
+            <p class="tira-tit">Fuera</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="higuera-1" data-grande="img/casas/higuera-1-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: El rótulo «Casa La Higuera» en una viga, sobre la pared encalada"><img src="img/casas/higuera-1-p.webp" width="800" height="360" alt="El rótulo «Casa La Higuera» en una viga, sobre la pared encalada" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Salón</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="higuera-2" data-grande="img/casas/higuera-2-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: La chimenea de La Higuera, un sillón junto a la ventana y la televisión"><img src="img/casas/higuera-2-p.webp" width="800" height="360" alt="La chimenea de La Higuera, un sillón junto a la ventana y la televisión" loading="lazy" decoding="async"></button>
+            <button class="foto vertical" type="button" data-foto="higuera-3" data-grande="img/casas/higuera-3-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: El salón bajo las vigas: sofá y chimenea de piedra"><img src="img/casas/higuera-3-p.webp" width="560" height="1244" alt="El salón bajo las vigas: sofá y chimenea de piedra" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Cocina</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="higuera-4" data-grande="img/casas/higuera-4-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: La cocina: nevera, microondas, lavadora y muebles de madera"><img src="img/casas/higuera-4-p.webp" width="560" height="1244" alt="La cocina: nevera, microondas, lavadora y muebles de madera" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Dormitorios</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="higuera-5" data-grande="img/casas/higuera-5-g.webp" data-gw="1600" data-gh="1182" aria-label="Ver la foto: Dormitorio de matrimonio con la pared de piedra y un armario de madera"><img src="img/casas/higuera-5-p.webp" width="800" height="591" alt="Dormitorio de matrimonio con la pared de piedra y un armario de madera" loading="lazy" decoding="async"></button>
+            <button class="foto" type="button" data-foto="higuera-6" data-grande="img/casas/higuera-6-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: Dormitorio con dos camas de madera"><img src="img/casas/higuera-6-p.webp" width="800" height="360" alt="Dormitorio con dos camas de madera" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Baño</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="higuera-7" data-grande="img/casas/higuera-7-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: El baño, con ducha de mampara, inodoro y lavabo"><img src="img/casas/higuera-7-p.webp" width="560" height="1244" alt="El baño, con ducha de mampara, inodoro y lavabo" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+        </div>
+<!-- /GALERIA higuera -->
+      </article>
+
+      <article class="casa" id="casa-callejon" data-casa="callejon" aria-labelledby="casa-callejon-tit">
+        <div class="casa-ficha">
+          <div class="casa-cabeza">
+            <h3 id="casa-callejon-tit">El Callejón</h3>
+            <p>Un apartamento para dos: sala, cocina equipada, baño completo y cama extra.</p>
+          </div>
+          <dl class="casa-datos">
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>Personas</dt><dd>2</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ruler"/></svg>Superficie</dt><dd>55&nbsp;m²</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-bed"/></svg>Dormitorios</dt><dd class="por-confirmar">por confirmar</dd></div>
+            <div><dt><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-shower"/></svg>Baños</dt><dd>1</dd></div>
+          </dl>
+          <div class="casa-precios">
+            <p class="casa-desde">Desde <b>60&nbsp;€</b> la noche</p>
+            <ul>
+              <li><span>Entre semana <small>mínimo 2 noches</small></span><b>60&nbsp;€</b></li>
+              <li><span>Viernes y sábado <small>mínimo 2 noches</small></span><b>75&nbsp;€</b></li>
+              <li><span>Puentes y festivos <small>mínimo 3 noches</small></span><b>90&nbsp;€</b></li>
+            </ul>
+            <p class="casa-nota">En agosto, mínimo 5 noches. Su ficha dice «de domingo a lunes» para el precio de entre semana: aquí se entiende de domingo a jueves (<span class="por-confirmar">por confirmar</span>).</p>
+            <a class="boton" href="#reservar" data-casa="callejon">Ver fechas</a>
+          </div>
+        </div>
+<!-- GALERIA callejon -->
+        <div class="tira" data-serie="callejon" role="group" aria-label="Fotos de El Callejón, por estancias">
+          <div class="tira-grupo">
+            <p class="tira-tit">Fuera</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="callejon-1" data-grande="img/casas/callejon-1-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: La fachada de El Callejón en la calle, con flores en primer plano"><img src="img/casas/callejon-1-p.webp" width="560" height="1244" alt="La fachada de El Callejón en la calle, con flores en primer plano" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Salón</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="callejon-2" data-grande="img/casas/callejon-2-g.webp" data-gw="1600" data-gh="931" aria-label="Ver la foto: El salón de El Callejón bajo el techo de vigas, con la mesa, el sofá y la nevera"><img src="img/casas/callejon-2-p.webp" width="800" height="466" alt="El salón de El Callejón bajo el techo de vigas, con la mesa, el sofá y la nevera" loading="lazy" decoding="async"></button>
+            <button class="foto vertical" type="button" data-foto="callejon-3" data-grande="img/casas/callejon-3-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: El sofá y la mesa baja bajo el techo inclinado de vigas"><img src="img/casas/callejon-3-p.webp" width="560" height="1244" alt="El sofá y la mesa baja bajo el techo inclinado de vigas" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Cocina</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="callejon-4" data-grande="img/casas/callejon-4-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: La cocina, con muebles verdes, horno, microondas y lavadora"><img src="img/casas/callejon-4-p.webp" width="560" height="1244" alt="La cocina, con muebles verdes, horno, microondas y lavadora" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Dormitorio</p>
+            <div class="tira-fotos">
+            <button class="foto" type="button" data-foto="callejon-5" data-grande="img/casas/callejon-5-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: La cama de matrimonio con colcha morada y las toallas preparadas"><img src="img/casas/callejon-5-p.webp" width="800" height="360" alt="La cama de matrimonio con colcha morada y las toallas preparadas" loading="lazy" decoding="async"></button>
+            <button class="foto vertical" type="button" data-foto="callejon-6" data-grande="img/casas/callejon-6-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: El dormitorio bajo el techo de vigas, con una lámpara de brazos"><img src="img/casas/callejon-6-p.webp" width="560" height="1244" alt="El dormitorio bajo el techo de vigas, con una lámpara de brazos" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+          <div class="tira-grupo">
+            <p class="tira-tit">Baño</p>
+            <div class="tira-fotos">
+            <button class="foto vertical" type="button" data-foto="callejon-7" data-grande="img/casas/callejon-7-g.webp" data-gw="720" data-gh="1600" aria-label="Ver la foto: El baño, con cabina de ducha"><img src="img/casas/callejon-7-p.webp" width="560" height="1244" alt="El baño, con cabina de ducha" loading="lazy" decoding="async"></button>
+            </div>
+          </div>
+        </div>
+<!-- /GALERIA callejon -->
+      </article>
+
+      <aside class="grupo aparece" aria-labelledby="grupo-tit">
+        <svg class="ico" aria-hidden="true" focusable="false"><use href="#i-users"/></svg>
+        <div>
+          <h3 id="grupo-tit">Todas juntas, hasta 24 personas</h3>
+          <p>Para una familia grande o un grupo, las cinco casas se reservan a la vez y compartís el jardín, la piscina, las barbacoas y el salón común con chimenea.</p>
+        </div>
+        <a class="boton" href="#reservar" data-casa="todas">Ver fechas</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 3 · LA PISCINA Y EL JARDÍN ============ -->
+  <section class="seccion piscina" id="piscina" aria-labelledby="piscina-tit">
+    <div class="ancho">
+      <h2 class="titular" id="piscina-tit">La piscina, en sus dos estaciones</h2>
+      <p class="entradilla">Es la misma piscina para las cinco casas. Una cubierta la cierra en los meses fríos y el agua se calienta; en verano se recoge.</p>
+      <div class="estaciones">
+        <article class="estacion" data-meses="10,11,12,1,2,3,4,5,6">
+          <button class="foto" type="button" data-foto="piscina-cubierta" data-grande="img/piscina-cubierta-1280.webp" data-gw="1280" data-gh="720" aria-label="Ver la foto: la piscina cubierta"><img src="img/piscina-cubierta-1280.webp" sizes="(min-width: 960px) 52vw, 92vw" width="1280" height="720" alt="La piscina por dentro de la cubierta: agua azul, paredes translúcidas y bancos blancos al fondo" loading="lazy" decoding="async"></button>
+          <div class="estacion-texto">
+            <p class="ahora-toca" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ahora toca esta</p>
+            <h3>De octubre a junio</h3>
+            <p>Cubierta y climatizada.</p>
+          </div>
+        </article>
+        <article class="estacion" data-meses="7,8,9">
+          <button class="foto" type="button" data-foto="piscina-verano" data-grande="img/jardin/verano-g.webp" data-gw="1600" data-gh="1200" aria-label="Ver la foto: la piscina al aire libre en verano"><img src="img/jardin/verano-p.webp" srcset="img/jardin/verano-p.webp 800w, img/jardin/verano-g.webp 1600w" sizes="(min-width: 960px) 36vw, 92vw" width="800" height="600" alt="La piscina al aire libre en verano, con el césped, las sombrillas de brezo y la cubierta recogida al fondo" loading="lazy" decoding="async"></button>
+          <div class="estacion-texto">
+            <p class="ahora-toca" hidden><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Ahora toca esta</p>
+            <h3>De julio a septiembre</h3>
+            <p>Al aire libre, con césped, tumbonas y sombrillas.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subtitular">El jardín, para todas las casas</h3>
+      <div class="jardin" data-serie="jardin">
+        <button class="foto j-luces aparece" type="button" data-foto="jardin-luces" data-grande="img/luces-1280.webp" data-gw="1280" data-gh="960" aria-label="Ver la foto: el merendero de noche, con luces en el olivo"><img src="img/luces-1280.webp" sizes="(min-width: 960px) 46vw, 92vw" width="1280" height="960" alt="El merendero de noche: guirnaldas de luces en las ramas de un olivo, mesas de madera y la barbacoa al fondo" loading="lazy" decoding="async"></button>
+        <div class="j-texto aparece">
+          <p>Jardín, merendero, barbacoas y chimenea exterior, parque infantil, un patio de piedra con fuente y un salón comedor común, también con chimenea.</p>
+        </div>
+        <button class="foto j-patio aparece" type="button" data-foto="jardin-patio" data-grande="img/jardin/patio-g.webp" data-gw="1600" data-gh="1200" aria-label="Ver la foto: el patio empedrado con el olivo"><img src="img/jardin/patio-p.webp" width="800" height="600" sizes="(min-width: 960px) 24vw, 46vw" alt="El patio empedrado con un olivo en el centro, la barbacoa y una mesa de merendero" loading="lazy" decoding="async"></button>
+        <button class="foto j-barbacoa aparece" type="button" data-foto="jardin-barbacoa" data-grande="img/jardin/barbacoa-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: brasas en la barbacoa"><img src="img/jardin/barbacoa-p.webp" width="800" height="360" sizes="(min-width: 960px) 30vw, 92vw" alt="Una parrilla con brasas en la barbacoa de obra" loading="lazy" decoding="async"></button>
+        <button class="foto j-fuente aparece" type="button" data-foto="jardin-fuente" data-grande="img/jardin/fuente-g.webp" data-gw="1600" data-gh="1200" aria-label="Ver la foto: la fuente de piedra"><img src="img/jardin/fuente-p.webp" width="800" height="600" sizes="(min-width: 960px) 24vw, 46vw" alt="La fuente de piedra bajo los plátanos, con macetas" loading="lazy" decoding="async"></button>
+        <button class="foto j-columpios aparece" type="button" data-foto="jardin-columpios" data-grande="img/jardin/columpios-g.webp" data-gw="1600" data-gh="1200" aria-label="Ver la foto: el parque infantil"><img src="img/jardin/columpios-p.webp" width="800" height="600" sizes="(min-width: 960px) 24vw, 46vw" alt="El parque infantil en el césped: columpios, un tobogán pequeño y una casita" loading="lazy" decoding="async"></button>
+        <button class="foto j-banco aparece" type="button" data-foto="jardin-banco" data-grande="img/jardin/banco-g.webp" data-gw="1600" data-gh="1200" aria-label="Ver la foto: bancos de piedra bajo la parra"><img src="img/jardin/banco-p.webp" width="800" height="600" sizes="(min-width: 960px) 24vw, 46vw" alt="Bancos de piedra bajo un arco de parra, con la piscina al fondo" loading="lazy" decoding="async"></button>
+        <button class="foto j-tumbonas aparece" type="button" data-foto="jardin-tumbonas" data-grande="img/jardin/tumbonas-g.webp" data-gw="1600" data-gh="720" aria-label="Ver la foto: tumbonas junto a la piscina"><img src="img/jardin/tumbonas-p.webp" width="800" height="360" sizes="(min-width: 960px) 30vw, 92vw" alt="Sillas verdes y tumbonas bajo un sombrajo, junto a la piscina" loading="lazy" decoding="async"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · LA SIERRA EN 3D (agente Sierra monta su DOM en #sierra3d; css/sierra.css) ============ -->
+  <section class="seccion sierra" id="sierra" aria-labelledby="sierra-tit">
+    <div class="ancho">
+      <h2 class="titular" id="sierra-tit">Canaleja en su sierra, ahora</h2>
+      <p class="entradilla">La sierra de Alcaraz que se ve desde las casas, con el sol y la luna de este momento.</p>
+    </div>
+    <figure id="sierra3d" class="tres-d" hidden></figure>
+    <!-- sin 3D (o mientras llega): la sierra al atardecer, desde el jardín -->
+    <figure class="ancho sierra-respaldo">
+      <img src="img/jardin/atardecer-g.webp" srcset="img/jardin/atardecer-p.webp 800w, img/jardin/atardecer-g.webp 1600w" sizes="(min-width: 1320px) 1240px, 94vw" width="1600" height="720" alt="Atardecer sobre la sierra desde el jardín, con las sillas junto a la piscina iluminada" loading="lazy" decoding="async">
+    </figure>
+  </section>
+
+  <!-- ============ 5 · ALREDEDOR: la carretera con sus hitos (data/distancias.json, de Sierra) ============ -->
+  <section class="seccion alrededor" id="alrededor" aria-labelledby="alrededor-tit">
+    <div class="ancho">
+      <h2 class="titular" id="alrededor-tit">Alrededor, en coche</h2>
+      <p class="entradilla">Desde la puerta, por carretera. Los minutos son aproximados, sin tráfico.</p>
+      <div class="carretera" id="carretera">
+        <p class="carretera-vacia" id="carretera-vacia">Las distancias por carretera están por calcular. Mientras, Alcaraz queda a unos 5&nbsp;km en línea recta.</p>
+        <div class="camino por-entrar" id="camino" aria-hidden="true" hidden><span class="camino-origen"></span></div>
+        <ol class="sitios" id="sitios" aria-label="Sitios, del más cercano al más lejano" hidden></ol>
+      </div>
+      <p class="fuente-datos" id="distancias-fuente" hidden></p>
+    </div>
+  </section>
+
+  <!-- ============ 6 · CON PERRO ============ -->
+  <section class="seccion perro" id="perro" aria-labelledby="perro-tit">
+    <div class="ancho perro-caja">
+      <svg class="ico perro-ico" aria-hidden="true" focusable="false"><use href="#i-dog"/></svg>
+      <h2 class="titular" id="perro-tit">Con perro, sin suplemento</h2>
+      <p>Las mascotas se admiten y no pagan, según sus preguntas frecuentes. Cuántas, de qué tamaño y si pueden quedarse solas en la casa: <span class="por-confirmar">por confirmar</span>. Pregúntalo al reservar.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7 · RESERVAR: simulador (marcado como tal) ============ -->
+  <section class="seccion reservar" id="reservar" aria-labelledby="reservar-tit">
+    <div class="ancho">
+      <h2 class="titular" id="reservar-tit">Elige casa y fechas</h2>
+      <p class="simulacion"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-info"/></svg><span><b>Simulación: los días ocupados son de ejemplo.</b> Los precios son los de sus fichas. Para reservar de verdad, llama o escribe.</span></p>
+      <div class="motor" id="motor" hidden>
+        <fieldset class="motor-casas">
+          <legend>Casas</legend>
+          <div class="chips" id="motor-casas"></div>
+        </fieldset>
+        <div class="motor-cal" id="motor-cal"></div>
+        <div class="motor-lado">
+          <div class="motor-campos">
+            <div class="campo"><label for="motor-personas">Personas</label><select id="motor-personas"></select></div>
+            <div class="campo" id="campo-supletoria"><label for="motor-supletoria">Cama supletoria</label><select id="motor-supletoria"></select></div>
+            <label class="casilla" id="campo-cuna"><input type="checkbox" id="motor-cuna"> Cuna (gratis)</label>
+          </div>
+          <div class="motor-resumen" id="motor-resumen" aria-live="polite"><p>Elige el día de llegada.</p></div>
+          <div class="botones motor-pedir">
+            <a class="boton" id="motor-llamar" href="tel:+34670482527" data-dato-href="telefonoEnlace" data-prefijo="tel:"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>Llamar</a>
+            <a class="boton linea" id="motor-escribir" href="mailto:info@casaslaaldea.es"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-envelope-simple"/></svg>Escribir</a>
+          </div>
+          <p class="motor-supuestos" id="motor-supuestos"></p>
+        </div>
+      </div>
+      <noscript><p>Para reservar, llama al 670&nbsp;48&nbsp;25&nbsp;27 o escribe a info@casaslaaldea.es.</p></noscript>
+    </div>
+  </section>
+
+  <!-- ============ 8 · PREGUNTAS Y CONTACTO ============ -->
+  <section class="seccion contacto" id="contacto" aria-labelledby="contacto-tit">
+    <div class="ancho contacto-rejilla">
+      <div class="preguntas">
+        <h2 class="titular" id="contacto-tit">Preguntas</h2>
+        <details>
+          <summary>¿Hay leña para la chimenea?</summary>
+          <p>Sí. Cada casa tiene un cesto de leña de cortesía y, si necesitas más, el cesto extra cuesta 10&nbsp;€.</p>
+        </details>
+        <details>
+          <summary>¿Hay que llevar sábanas?</summary>
+          <p>No: la ropa de cama y las toallas están incluidas, con productos básicos de limpieza.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se reserva y se paga?</summary>
+          <p>Se reserva llamando o escribiendo, y el resto se paga allí: en efectivo, con tarjeta o con Bizum. Cuánto se adelanta al reservar: <span class="por-confirmar">por confirmar</span>.</p>
+        </details>
+        <details>
+          <summary>¿Puedo ir con mi perro?</summary>
+          <p>Sí, las mascotas se admiten sin suplemento. Las condiciones están <span class="por-confirmar">por confirmar</span>.</p>
+        </details>
+        <details>
+          <summary>¿Y la piscina en invierno?</summary>
+          <p>Sí. De octubre a junio va cubierta y climatizada; de julio a septiembre, al aire libre.</p>
+        </details>
+        <details>
+          <summary>¿Hay barbacoa?</summary>
+          <p>Sí: barbacoas y chimenea exterior en el jardín, con paelleras, sartenes y parrillas.</p>
+        </details>
+
+        <h3>Condiciones</h3>
+        <dl class="condiciones">
+          <div><dt>Entrada</dt><dd class="por-confirmar" data-dato="entrada">por confirmar</dd></div>
+          <div><dt>Salida</dt><dd class="por-confirmar" data-dato="salida">por confirmar</dd></div>
+          <div><dt>Cancelación</dt><dd class="por-confirmar" data-dato="cancelacion">por confirmar</dd></div>
+          <div><dt>Fianza</dt><dd class="por-confirmar" data-dato="fianza">por confirmar</dd></div>
+          <div><dt>Registro de turismo</dt><dd class="por-confirmar" data-dato="registro">por confirmar</dd></div>
+        </dl>
+      </div>
+
+      <div class="contacto-caja">
+        <h2 class="titular">Contacto</h2>
+        <ul class="contacto-lista">
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><a href="tel:+34670482527" data-dato-href="telefonoEnlace" data-prefijo="tel:" data-dato="telefono">670 48 25 27</a></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-envelope-simple"/></svg><a href="mailto:info@casaslaaldea.es" data-dato-href="email" data-prefijo="mailto:" data-dato="email">info@casaslaaldea.es</a></li>
+          <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg><span>Calle El Rollo, 10<br>Canaleja, Alcaraz (Albacete)</span></li>
+        </ul>
+        <div class="mapa" id="mapa">
+          <p>El mapa es de Google y puede poner sus cookies. Se carga solo si lo pides.</p>
+          <button class="boton linea" id="mapa-boton" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-map-pin"/></svg>Ver el mapa</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ PIE: el sello de las amapolas termina de dibujarse ============ -->
+<footer class="pie">
+  <div class="ancho pie-rejilla">
+    <div class="pie-sello" id="pie-sello" aria-hidden="true">
+      <img src="marca/sello-256.png" srcset="marca/sello-256.png 256w, marca/sello-512.png 512w" sizes="(min-width: 700px) 220px, 180px" width="256" height="256" alt="">
+      <svg class="pie-aros" viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50.5" r="42.3"/><circle cx="50" cy="50.5" r="40.6"/><circle cx="50" cy="50.5" r="26.4"/></svg>
+      <span class="pie-rojo"></span>
+    </div>
+    <div class="pie-texto">
+      <p class="pie-nombre">Casas La Aldea</p>
+      <p>Calle El Rollo, 10 · Canaleja, Alcaraz (Albacete)<br><a href="tel:+34670482527" data-dato-href="telefonoEnlace" data-prefijo="tel:">670 48 25 27</a> · <a href="mailto:info@casaslaaldea.es">info@casaslaaldea.es</a></p>
+      <a class="boton claro" href="#reservar">Ver fechas</a>
+    </div>
+    <nav class="pie-legal" aria-label="Legal">
+      <ul>
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
+        <li><a href="accesibilidad.html">Accesibilidad</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="ancho pie-creditos">Fotos de las casas: casaslaaldea.es. Relieve y ortofoto: IGN (MDT05 y PNOA, CC BY 4.0). Mapas y rutas: OpenStreetMap (ODbL) y OSRM. El tiempo: Open-Meteo (CC BY 4.0). Letras Gloock y Albert Sans (SIL OFL). Iconos Phosphor (MIT).</p>
+  <p class="ancho pie-propuesta">Propuesta de web, sin publicar.</p>
+</footer>
+
+<!-- visor de fotos: abre por NOMBRE (window.ALDEA.abrirFoto); pasa de foto dentro de la misma serie (una casa, el jardín…) -->
+<dialog class="visor" id="visor" aria-label="Fotos">
+  <figure class="visor-figura">
+    <img id="visor-img" alt="" width="800" height="600">
+    <figcaption id="visor-pie"></figcaption>
+  </figure>
+  <p class="visor-cuenta" id="visor-cuenta" aria-live="polite"></p>
+  <button class="visor-boton visor-ant" id="visor-ant" type="button" aria-label="Foto anterior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-left"/></svg></button>
+  <button class="visor-boton visor-sig" id="visor-sig" type="button" aria-label="Foto siguiente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-caret-right"/></svg></button>
+  <button class="visor-boton visor-cerrar" id="visor-cerrar" type="button" aria-label="Cerrar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button>
+</dialog>
+
+<!-- aviso de cookies -->
+<div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Esta web no usa cookies. Guarda en tu navegador que has visto este aviso. Si pulsas «Ver el mapa», Google Maps puede poner las suyas. <a href="cookies.html">Más información</a>.</p>
+  <button class="boton" id="cookies-ok" type="button">Entendido</button>
+</div>
+
+<!-- MANDO DE PORTADA: no viaja al sitio del cliente (lo quita scripts/quitar-portada.mjs; README, «Quitar el mando») -->
+<div class="mando" id="mando" role="group" aria-label="Portada" hidden>
+  <button type="button" data-portada="a" aria-pressed="false">Amapolas</button>
+  <button type="button" data-portada="b" aria-pressed="false" aria-label="La luz de ahora"><span class="largo" aria-hidden="true">La luz de ahora</span><span class="corto" aria-hidden="true">La luz</span></button>
+  <button type="button" data-portada="c" aria-pressed="true" aria-label="Agua templada"><span class="largo" aria-hidden="true">Agua templada</span><span class="corto" aria-hidden="true">Agua</span></button>
+</div>
+<!-- /MANDO DE PORTADA -->
+
+<!-- ICONOS: Phosphor Icons (MIT), los mismos que otras webs de la carpeta -->
+<!-- ICONOS -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-phone" viewBox="0 0 256 256"><path d="M221.59,160.3l-47.24-21.17a14,14,0,0,0-13.28,1.22,4.81,4.81,0,0,0-.56.42l-24.69,21a1.88,1.88,0,0,1-1.68.06c-15.87-7.66-32.31-24-40-39.65a1.91,1.91,0,0,1,0-1.68l21.07-25a6.13,6.13,0,0,0,.42-.58,14,14,0,0,0,1.12-13.27L95.73,34.49a14,14,0,0,0-14.56-8.38A54.24,54.24,0,0,0,34,80c0,78.3,63.7,142,142,142a54.25,54.25,0,0,0,53.89-47.17A14,14,0,0,0,221.59,160.3ZM176,210C104.32,210,46,151.68,46,80A42.23,42.23,0,0,1,82.67,38h.23a2,2,0,0,1,1.84,1.31l21.1,47.11a2,2,0,0,1,0,1.67L84.73,113.15a4.73,4.73,0,0,0-.43.57,14,14,0,0,0-.91,13.73c8.87,18.16,27.17,36.32,45.53,45.19a14,14,0,0,0,13.77-1c.19-.13.38-.27.56-.42l24.68-21a1.92,1.92,0,0,1,1.6-.1l47.25,21.17a2,2,0,0,1,1.21,2A42.24,42.24,0,0,1,176,210Z"/></symbol>
+<symbol id="i-envelope-simple" viewBox="0 0 256 256"><path d="M224,50H32a6,6,0,0,0-6,6V192a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V56A6,6,0,0,0,224,50ZM208.58,62,128,135.86,47.42,62ZM216,194H40a2,2,0,0,1-2-2V69.64l86,78.78a6,6,0,0,0,8.1,0L218,69.64V192A2,2,0,0,1,216,194Z"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 256 256"><path d="M128,66a38,38,0,1,0,38,38A38,38,0,0,0,128,66Zm0,64a26,26,0,1,1,26-26A26,26,0,0,1,128,130Zm0-112a86.1,86.1,0,0,0-86,86c0,30.91,14.34,63.74,41.47,94.94a252.32,252.32,0,0,0,41.09,38,6,6,0,0,0,6.88,0,252.32,252.32,0,0,0,41.09-38c27.13-31.2,41.47-64,41.47-94.94A86.1,86.1,0,0,0,128,18Zm0,206.51C113,212.93,54,163.62,54,104a74,74,0,0,1,148,0C202,163.62,143,212.93,128,224.51Z"/></symbol>
+<symbol id="i-x" viewBox="0 0 256 256"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
+<symbol id="i-caret-left" viewBox="0 0 256 256"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"/></symbol>
+<symbol id="i-caret-right" viewBox="0 0 256 256"><path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"/></symbol>
+<symbol id="i-list" viewBox="0 0 256 256"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128ZM40,70H216a6,6,0,0,0,0-12H40a6,6,0,0,0,0,12ZM216,186H40a6,6,0,0,0,0,12H216a6,6,0,0,0,0-12Z"/></symbol>
+<symbol id="i-info" viewBox="0 0 256 256"><path d="M142,176a6,6,0,0,1-6,6,14,14,0,0,1-14-14V128a2,2,0,0,0-2-2,6,6,0,0,1,0-12,14,14,0,0,1,14,14v40a2,2,0,0,0,2,2A6,6,0,0,1,142,176ZM124,94a10,10,0,1,0-10-10A10,10,0,0,0,124,94Zm106,34A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></symbol>
+<symbol id="i-check" viewBox="0 0 256 256"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></symbol>
+<symbol id="i-users" viewBox="0 0 256 256"><path d="M112.6,158.43a58,58,0,1,0-57.2,0A93.83,93.83,0,0,0,5.21,196.72a6,6,0,0,0,10.05,6.56,82,82,0,0,1,137.48,0,6,6,0,0,0,10-6.56A93.83,93.83,0,0,0,112.6,158.43ZM38,108a46,46,0,1,1,46,46A46.06,46.06,0,0,1,38,108Zm211,97a6,6,0,0,1-8.3-1.74A81.8,81.8,0,0,0,172,166a6,6,0,0,1,0-12,46,46,0,1,0-17.08-88.73,6,6,0,1,1-4.46-11.14,58,58,0,0,1,50.14,104.3,93.83,93.83,0,0,1,50.19,38.29A6,6,0,0,1,249,205Z"/></symbol>
+<symbol id="i-couch" viewBox="0 0 256 256"><path d="M238,107.37V72a14,14,0,0,0-14-14H32A14,14,0,0,0,18,72v35.37A14,14,0,0,0,10,120v48a14,14,0,0,0,14,14H34v18a6,6,0,0,0,12,0V182H210v18a6,6,0,0,0,12,0V182h10a14,14,0,0,0,14-14V120A14,14,0,0,0,238,107.37ZM226,72v34H216a14,14,0,0,0-14,14v18H134V70h90A2,2,0,0,1,226,72ZM32,70h90v68H54V120a14,14,0,0,0-14-14H30V72A2,2,0,0,1,32,70Zm202,98a2,2,0,0,1-2,2H24a2,2,0,0,1-2-2V120a2,2,0,0,1,2-2H40a2,2,0,0,1,2,2v24a6,6,0,0,0,6,6H208a6,6,0,0,0,6-6V120a2,2,0,0,1,2-2h16a2,2,0,0,1,2,2Z"/></symbol>
+<symbol id="i-cooking-pot" viewBox="0 0 256 256"><path d="M90,48V16a6,6,0,0,1,12,0V48a6,6,0,0,1-12,0Zm38,6a6,6,0,0,0,6-6V16a6,6,0,0,0-12,0V48A6,6,0,0,0,128,54Zm32,0a6,6,0,0,0,6-6V16a6,6,0,0,0-12,0V48A6,6,0,0,0,160,54Zm91.6,46.8L222,123v61a30,30,0,0,1-30,30H64a30,30,0,0,1-30-30V123L4.4,100.8a6,6,0,0,1,7.2-9.6L34,108V80a6,6,0,0,1,6-6H216a6,6,0,0,1,6,6v28l22.4-16.8a6,6,0,0,1,7.2,9.6ZM210,86H46v98a18,18,0,0,0,18,18H192a18,18,0,0,0,18-18Z"/></symbol>
+<symbol id="i-wifi-high" viewBox="0 0 256 256"><path d="M138,204a10,10,0,1,1-10-10A10,10,0,0,1,138,204ZM235.81,88.55a170,170,0,0,0-215.62,0,6,6,0,1,0,7.62,9.27,158,158,0,0,1,200.38,0,6,6,0,1,0,7.62-9.27Zm-32.08,35.79a122,122,0,0,0-151.46,0,6,6,0,0,0,7.46,9.41,110,110,0,0,1,136.54,0A6,6,0,0,0,200,135a6,6,0,0,0,3.73-10.7Zm-32.2,35.81a74,74,0,0,0-87.06,0,6,6,0,0,0,7.06,9.7,62,62,0,0,1,72.94,0,6,6,0,0,0,8.38-1.32A6,6,0,0,0,171.53,160.15Z"/></symbol>
+<symbol id="i-dog" viewBox="0 0 256 256"><path d="M102,140a10,10,0,1,1-10-10A10,10,0,0,1,102,140Zm62-10a10,10,0,1,0,10,10A10,10,0,0,0,164,130Zm65.77,10.72a14.24,14.24,0,0,1-5.89,1.29,13.72,13.72,0,0,1-9.88-4.23V184a38,38,0,0,1-38,38H80a38,38,0,0,1-38-38V137.78A13.76,13.76,0,0,1,32.11,142a14.23,14.23,0,0,1-5.88-1.29,13.82,13.82,0,0,1-8-15.34l16.42-88a14,14,0,0,1,17.16-11l.24.07L104.86,42h46.28l52.79-15.51.24-.07a14,14,0,0,1,17.16,11l16.42,88A13.81,13.81,0,0,1,229.77,140.72ZM93.88,51.27,48.84,38a1.9,1.9,0,0,0-1.49.27,2,2,0,0,0-.88,1.32l-16.42,88a2,2,0,0,0,3.54,1.61ZM202,184V122.43L149.06,54H106.94L54,122.43V184a26,26,0,0,0,26,26h42V194.48l-14.24-14.24a6,6,0,0,1,8.48-8.48L128,183.51l11.76-11.75a6,6,0,0,1,8.48,8.48L134,194.48V210h42A26,26,0,0,0,202,184ZM226,127.6l-16.42-88a2,2,0,0,0-.88-1.31,2.07,2.07,0,0,0-1.49-.27l-45,13.23,60.32,78A2,2,0,0,0,226,127.6Z"/></symbol>
+<symbol id="i-pata" viewBox="0 0 256 256"><path d="M212,82a26,26,0,1,0,26,26A26,26,0,0,0,212,82Zm0,40a14,14,0,1,1,14-14A14,14,0,0,1,212,122ZM70,108a26,26,0,1,0-26,26A26,26,0,0,0,70,108ZM44,122a14,14,0,1,1,14-14A14,14,0,0,1,44,122ZM92,86A26,26,0,1,0,66,60,26,26,0,0,0,92,86Zm0-40A14,14,0,1,1,78,60,14,14,0,0,1,92,46Zm72,40a26,26,0,1,0-26-26A26,26,0,0,0,164,86Zm0-40a14,14,0,1,1-14,14A14,14,0,0,1,164,46Zm22.15,104.61a37.32,37.32,0,0,1-17.82-22.33,42,42,0,0,0-80.66,0A37.26,37.26,0,0,1,69.9,150.58,38,38,0,0,0,88,222a37.58,37.58,0,0,0,14.76-3,66.14,66.14,0,0,1,50.41,0A37.66,37.66,0,0,0,168,222a38,38,0,0,0,18.15-71.39ZM168,210a25.93,25.93,0,0,1-10.21-2.08,78.15,78.15,0,0,0-59.65,0A26,26,0,0,1,75.68,161.1a49.28,49.28,0,0,0,23.51-29.48,30,30,0,0,1,57.62,0,49.27,49.27,0,0,0,23.57,29.5A26,26,0,0,1,168,210Z"/></symbol>
+<symbol id="i-chimenea" viewBox="0 0 256 256"><path d="M181.92,153A55.58,55.58,0,0,1,137,197.92a7,7,0,0,1-1,.08,6,6,0,0,1-1-11.92c17.38-2.92,32.13-17.68,35.08-35.08a6,6,0,1,1,11.84,2ZM214,144a86,86,0,0,1-172,0c0-27.47,10.85-55.61,32.25-83.64a6,6,0,0,1,9-.67l26.34,25.56,23.09-63.31a6,6,0,0,1,9.47-2.56C163.72,37.33,214,85.4,214,144Zm-12,0c0-48.4-38.65-89.84-61.07-109.8L117.64,98.06a6,6,0,0,1-9.82,2.25l-28-27.22C62.67,97.13,54,121,54,144a74,74,0,0,0,148,0Z"/></symbol>
+<symbol id="i-barbacoa" viewBox="0 0 256 256"><path d="M142.1,19.38a6,6,0,0,0-9.47,2.56L109.54,85.25,83.2,59.69a6,6,0,0,0-9,.67C52.85,88.39,42,116.53,42,144a86,86,0,0,0,172,0C214,85.4,163.72,37.33,142.1,19.38ZM128,218a74.09,74.09,0,0,1-74-74c0-23,8.67-46.87,25.77-70.91l28.05,27.22a6,6,0,0,0,9.82-2.25L140.93,34.2C163.35,54.16,202,95.6,202,144A74.09,74.09,0,0,1,128,218Z"/></symbol>
+<symbol id="i-arbol" viewBox="0 0 256 256"><path d="M196.55,64.09a74,74,0,0,0-137.1,0A69.71,69.71,0,0,0,18,127.8C17.9,164.91,49.13,197,86.19,198A70.32,70.32,0,0,0,122,189.16V232a6,6,0,0,0,12,0V189.16A70.1,70.1,0,0,0,168,198l1.77,0C206.87,197,238.1,164.9,238,127.8A69.71,69.71,0,0,0,196.55,64.09ZM169.5,186A57.88,57.88,0,0,1,134,175V131.71l44.68-22.34a6,6,0,1,0-5.36-10.74L134,118.29V88a6,6,0,0,0-12,0v54.29L82.68,122.63a6,6,0,0,0-5.36,10.74L122,155.71V175a58.09,58.09,0,0,1-35.5,11c-30.71-.77-56.58-27.4-56.5-58.14A57.78,57.78,0,0,1,66.37,74.19a6,6,0,0,0,3.39-3.51,62,62,0,0,1,116.48,0,6,6,0,0,0,3.39,3.51A57.77,57.77,0,0,1,226,127.83C226.08,158.58,200.21,185.2,169.5,186Z"/></symbol>
+<symbol id="i-calor" viewBox="0 0 256 256"><path d="M136,153V88a8,8,0,0,0-16,0v65a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,128,200Zm40-66V48a40,40,0,0,0-80,0v86a64,64,0,1,0,80,0Zm-40,98a48,48,0,0,1-27.42-87.4A8,8,0,0,0,104,138V48a24,24,0,0,1,48,0v90a8,8,0,0,0,3.42,6.56A48,48,0,0,1,128,232Z"/></symbol>
+<symbol id="i-agua" viewBox="0 0 256 256"><path d="M172.53,49.06a251.42,251.42,0,0,0-41.09-38,6,6,0,0,0-6.88,0,251.42,251.42,0,0,0-41.09,38C56.34,80.26,42,113.09,42,144a86,86,0,0,0,172,0C214,113.09,199.66,80.26,172.53,49.06ZM128,218a74.09,74.09,0,0,1-74-74c0-59.62,59-108.93,74-120.51C143,35.07,202,84.38,202,144A74.09,74.09,0,0,1,128,218Z"/></symbol>
+<symbol id="i-montana" viewBox="0 0 256 256"><path d="M164,78a26,26,0,1,0-26-26A26,26,0,0,0,164,78Zm0-40a14,14,0,1,1-14,14A14,14,0,0,1,164,38Zm89.16,158.94L198.6,104.86a13.9,13.9,0,0,0-12-6.86h0a13.88,13.88,0,0,0-12,6.86l-27.88,47.05-46.56-79a14,14,0,0,0-24.13,0L2.83,197A6,6,0,0,0,8,206H248a6,6,0,0,0,5.16-9.06ZM86.27,79a2,2,0,0,1,3.46,0l25.34,43H60.93ZM18.5,194l35.36-60h68.29l19.3,32.77,0,0,16,27.2Zm152.93,0-17.85-30.29L184.83,111a2,2,0,0,1,1.72-1,1.93,1.93,0,0,1,1.72,1l49.2,83Z"/></symbol>
+<symbol id="i-senda" viewBox="0 0 256 256"><path d="M152,78a30,30,0,1,0-30-30A30,30,0,0,0,152,78Zm0-48a18,18,0,1,1-18,18A18,18,0,0,1,152,30Zm46,114v88a6,6,0,0,1-12,0V149.81c-26.23-1.73-34.76-14.89-42.35-26.59-3.43-5.3-6.68-10.31-11.5-14.52L117,143.61l38.52,27.51A6,6,0,0,1,158,176v56a6,6,0,0,1-12,0V179.09l-33.92-24.23L77.5,234.39a6,6,0,0,1-11-4.78L124,97.29a6,6,0,0,1,8.25-2.94,38.89,38.89,0,0,1,7.65,5.21c6.15,5.34,10,11.33,13.79,17.13C161.44,128.59,167.54,138,192,138A6,6,0,0,1,198,144ZM72,150a6,6,0,0,0,5.52-3.64l24-56a6,6,0,0,0-3.16-7.88l-28-12a6,6,0,0,0-7.87,3.16l-24,56a6,6,0,0,0,3.15,7.87l28,12A6,6,0,0,0,72,150ZM51.88,128.85l19.27-45,17,7.27-19.27,45Z"/></symbol>
+<symbol id="i-car" viewBox="0 0 256 256"><path d="M240,106H227.9L199.59,42.31A14,14,0,0,0,186.8,34H69.2a14,14,0,0,0-12.79,8.31L28.1,106H16a6,6,0,0,0,0,12H26v82a14,14,0,0,0,14,14H64a14,14,0,0,0,14-14V182H178v18a14,14,0,0,0,14,14h24a14,14,0,0,0,14-14V118h10a6,6,0,0,0,0-12ZM67.37,47.19A2,2,0,0,1,69.2,46H186.8a2,2,0,0,1,1.83,1.19L214.77,106H41.23ZM66,200a2,2,0,0,1-2,2H40a2,2,0,0,1-2-2V182H66Zm150,2H192a2,2,0,0,1-2-2V182h28v18A2,2,0,0,1,216,202Zm2-32H38V118H218ZM58,144a6,6,0,0,1,6-6H80a6,6,0,0,1,0,12H64A6,6,0,0,1,58,144Zm112,0a6,6,0,0,1,6-6h16a6,6,0,0,1,0,12H176A6,6,0,0,1,170,144Z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm62-90a6,6,0,0,1-6,6H128a6,6,0,0,1-6-6V72a6,6,0,0,1,12,0v50h50A6,6,0,0,1,190,128Z"/></symbol>
+<symbol id="i-calendar-blank" viewBox="0 0 256 256"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Z"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 256 256"><path d="M233.91,74.79,181.22,22.1a14,14,0,0,0-19.8,0L22.09,161.41a14,14,0,0,0,0,19.8L74.78,233.9a14,14,0,0,0,19.8,0L233.91,94.59A14,14,0,0,0,233.91,74.79ZM225.42,86.1,86.1,225.41h0a2,2,0,0,1-2.83,0L30.58,172.73a2,2,0,0,1,0-2.83L64,136.48l27.76,27.76a6,6,0,1,0,8.48-8.48L72.48,128,96,104.48l27.76,27.76a6,6,0,0,0,8.48-8.48L104.48,96,128,72.49l27.76,27.75a6,6,0,0,0,8.48-8.48L136.49,64,169.9,30.59a2,2,0,0,1,2.83,0l52.69,52.68A2,2,0,0,1,225.42,86.1Z"/></symbol>
+<symbol id="i-shower" viewBox="0 0 256 256"><path d="M62,236a10,10,0,1,1-10-10A10,10,0,0,1,62,236Zm22-42a10,10,0,1,0,10,10A10,10,0,0,0,84,194Zm-64,0a10,10,0,1,0,10,10A10,10,0,0,0,20,194Zm32-32a10,10,0,1,0,10,10A10,10,0,0,0,52,162ZM254,40a6,6,0,0,1-6,6H218.49l-28.9,28.89L167.83,202.32a14,14,0,0,1-23.71,7.57l-98-98a14,14,0,0,1,7.6-23.71l127.4-21.76,30.65-30.65A6,6,0,0,1,216,34h32A6,6,0,0,1,254,40ZM176.66,79.34,55.7,100a2,2,0,0,0-1.11,3.39l98,98a2,2,0,0,0,3.39-1.09Z"/></symbol>
+<symbol id="i-bed" viewBox="0 0 256 256"><path d="M216,74H30V48a6,6,0,0,0-12,0V208a6,6,0,0,0,12,0V174H242v34a6,6,0,0,0,12,0V112A38,38,0,0,0,216,74ZM30,86h76v76H30Zm88,76V86h98a26,26,0,0,1,26,26v50Z"/></symbol>
+<symbol id="i-baby" viewBox="0 0 256 256"><path d="M92,138a10,10,0,1,1,10-10A10,10,0,0,1,92,138Zm72-20a10,10,0,1,0,10,10A10,10,0,0,0,164,118Zm-11.2,44.92a47,47,0,0,1-49.6,0,6,6,0,0,0-6.4,10.16,59,59,0,0,0,62.4,0,6,6,0,1,0-6.4-10.16ZM230,128A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90.11,90.11,0,0,0-87.07-89.95C118.3,55.23,118,71.85,118,72a10,10,0,0,0,20,0,6,6,0,0,1,12,0,22,22,0,0,1-44,0c0-.75.15-15.82,10.14-33.22A90,90,0,1,0,218,128Z"/></symbol>
+<symbol id="i-waves" viewBox="0 0 256 256"><path d="M220.62,178.58a6,6,0,0,1-.79,8.45c-16.87,14-32,19-45.75,19-18.19,0-34.13-8.66-48.94-16.7-26-14.12-48.44-26.31-81.31,1A6,6,0,0,1,36.17,181c39.13-32.45,68.65-16.41,94.69-2.26s48.44,26.31,81.31-1A6,6,0,0,1,220.62,178.58Zm-8.45-56.81c-32.87,27.27-55.32,15.07-81.31,1S75.3,92.54,36.17,125a6,6,0,0,0,7.66,9.25c32.87-27.27,55.32-15.08,81.31-1,14.81,8,30.75,16.71,48.94,16.71,13.79,0,28.88-5,45.75-19a6,6,0,0,0-7.66-9.24ZM43.83,78.21c32.87-27.27,55.32-15.07,81.31-1C140,85.3,155.89,94,174.08,94c13.79,0,28.88-5,45.75-19a6,6,0,1,0-7.66-9.24c-32.87,27.27-55.32,15.07-81.31,1S75.3,36.52,36.17,69a6,6,0,1,0,7.66,9.24Z"/></symbol>
+<symbol id="i-door-open" viewBox="0 0 256 256"><path d="M232,218H206V40a14,14,0,0,0-14-14H64A14,14,0,0,0,50,40V218H24a6,6,0,0,0,0,12H232a6,6,0,0,0,0-12ZM194,40V218H174V38h18A2,2,0,0,1,194,40ZM62,40a2,2,0,0,1,2-2h98V218H62Zm80,92a10,10,0,1,1-10-10A10,10,0,0,1,142,132Z"/></symbol>
+<symbol id="i-moon-stars" viewBox="0 0 256 256"><path d="M238,96a6,6,0,0,1-6,6H214v18a6,6,0,0,1-12,0V102H184a6,6,0,0,1,0-12h18V72a6,6,0,0,1,12,0V90h18A6,6,0,0,1,238,96ZM144,54h10V64a6,6,0,0,0,12,0V54h10a6,6,0,0,0,0-12H166V32a6,6,0,0,0-12,0V42H144a6,6,0,0,0,0,12Zm71.25,100.28a6,6,0,0,1,1.07,6A94,94,0,1,1,95.76,39.68a6,6,0,0,1,7.94,6.79A90.11,90.11,0,0,0,192,154a90.9,90.9,0,0,0,17.53-1.7A6,6,0,0,1,215.25,154.28Zm-14.37,11.34q-4.42.38-8.88.38A102.12,102.12,0,0,1,90,64q0-4.45.38-8.88a82,82,0,1,0,110.5,110.5Z"/></symbol>
+<symbol id="i-person-simple-walk" viewBox="0 0 256 256"><path d="M152,78a30,30,0,1,0-30-30A30,30,0,0,0,152,78Zm0-48a18,18,0,1,1-18,18A18,18,0,0,1,152,30Zm62,114a6,6,0,0,1-6,6c-34.48,0-51.06-16.75-65.7-31.52-3.47-3.51-6.75-6.82-10.15-9.78L117,143.61l38.52,27.51A6,6,0,0,1,158,176v56a6,6,0,0,1-12,0V179.09l-33.92-24.23L77.5,234.39a6,6,0,0,1-11-4.78l55-126.61c-10.18-2.75-23.07,0-38.51,8.29a165.76,165.76,0,0,0-30.92,22,6,6,0,0,1-8.22-8.74,175.4,175.4,0,0,1,33.27-23.77c25.93-14,47.64-14.39,62.77-1.26,3.77,3.27,7.4,6.93,10.9,10.47,13.62,13.75,27.69,28,57.17,28A6,6,0,0,1,214,144Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 256 256"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z"/></symbol>
+<symbol id="i-minus" viewBox="0 0 256 256"><path d="M222,128a6,6,0,0,1-6,6H40a6,6,0,0,1,0-12H216A6,6,0,0,1,222,128Z"/></symbol>
+<symbol id="i-wind" viewBox="0 0 256 256"><path d="M182,184a30,30,0,0,1-30,30c-12.9,0-25.36-8.38-29.63-19.92a6,6,0,0,1,11.26-4.16C136.13,196.69,144.2,202,152,202a18,18,0,0,0,0-36H40a6,6,0,0,1,0-12H152A30,30,0,0,1,182,184ZM150,72a30,30,0,0,0-30-30c-12.9,0-25.36,8.38-29.63,19.92a6,6,0,1,0,11.26,4.16C104.13,59.31,112.2,54,120,54a18,18,0,0,1,0,36H24a6,6,0,0,0,0,12h96A30,30,0,0,0,150,72Zm58,2c-12.9,0-25.36,8.38-29.63,19.92a6,6,0,1,0,11.26,4.16C192.13,91.31,200.2,86,208,86a18,18,0,0,1,0,36H32a6,6,0,0,0,0,12H208a30,30,0,0,0,0-60Z"/></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 256 256"><path d="M198,64V168a6,6,0,0,1-12,0V78.48L68.24,196.24a6,6,0,0,1-8.48-8.48L177.52,70H88a6,6,0,0,1,0-12H192A6,6,0,0,1,198,64Z"/></symbol>
+<symbol id="i-key" viewBox="0 0 256 256"><path d="M215.15,40.85A78,78,0,0,0,86.2,121.31l-56.1,56.1a13.94,13.94,0,0,0-4.1,9.9V216a14,14,0,0,0,14,14H72a6,6,0,0,0,6-6V206H96a6,6,0,0,0,6-6V182h18a6,6,0,0,0,4.24-1.76l10.45-10.44A77.59,77.59,0,0,0,160,174h.1A78,78,0,0,0,215.15,40.85ZM226,98.16c-1.12,35.16-30.67,63.8-65.88,63.84a65.93,65.93,0,0,1-24.51-4.67,6,6,0,0,0-6.64,1.26L117.51,170H96a6,6,0,0,0-6,6v18H72a6,6,0,0,0-6,6v18H40a2,2,0,0,1-2-2V187.31a2,2,0,0,1,.58-1.41l58.83-58.83a6,6,0,0,0,1.26-6.64A65.61,65.61,0,0,1,94,95.92C94,60.71,122.68,31.16,157.83,30A66,66,0,0,1,226,98.16ZM190,76a10,10,0,1,1-10-10A10,10,0,0,1,190,76Z"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 256 256"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></symbol>
+</svg>
+<!-- /ICONOS -->
+
+<script src="js/config.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/reserva.js"></script>
+</body>
+</html>
